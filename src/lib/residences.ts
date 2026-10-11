@@ -3,7 +3,22 @@ export type RoomArea = {
   area: number;
 };
 
-export type Apartment = {
+export type PlanView = {
+  key: string;
+  label: string;
+  src: string;
+};
+
+export type ApartmentPlans = {
+  /** Vues 3D du plan (une seule, ou deux pour un duplex : niveau bas / niveau haut). */
+  views3d: PlanView[];
+  /** Plan 2D coté (les deux niveaux d'un duplex sont sur la même image). */
+  plan2d: string;
+  /** Emplacement de l'appartement dans l'étage (plan d'étage avec le logement surligné). */
+  locator: string;
+};
+
+export type ApartmentSeed = {
   ref: string;
   area: number;
   typology: string;
@@ -17,15 +32,27 @@ export type Apartment = {
   rooms: RoomArea[];
 };
 
+export type Apartment = ApartmentSeed & {
+  /** Clé du niveau (voir floorGroups) où se trouve l'appartement. */
+  level: string;
+  plans: ApartmentPlans;
+};
+
 export type GalleryImage = {
   src: string;
   title: string;
   alt: string;
+  /** Déjà mise en avant ailleurs sur la page : on ne la répète pas dans la grille de la galerie. */
+  shownElsewhere?: boolean;
+  /** Visible uniquement dans le diaporama plein écran, pas dans la mosaïque. */
+  slideshowOnly?: boolean;
 };
 
 export type HeroScene = {
   key: string;
   src: string;
+  /** Point focal du cadrage (object-position CSS). */
+  focus?: string;
   alt: string;
   label: string;
   note: string;
@@ -48,6 +75,8 @@ export type Residence = {
   heroTitleEmphasis: string;
   heroDescription: string;
   heroScenes: HeroScene[];
+  /** Visuel de la carte résidence sur l'accueil (distinct des scènes du hero). */
+  cardImage: { src: string; alt: string };
   facts: { label: string; value: string; suffix?: string; italic?: string }[];
   manifesto: {
     eyebrow: string;
@@ -116,6 +145,26 @@ export type Residence = {
   answers: Record<"surfaces" | "prestations" | "tarifs" | "visite", string>;
 };
 
+/** Un logement cliquable sur un plan d'étage (coordonnées en % de l'image). */
+export type FloorSpot = {
+  id: string;
+  label: string;
+  /** Référence dont on affiche la fiche (plan type) quand on clique sur ce logement. */
+  typeRef: string;
+  /** Mention affichée quand le logement n'a pas de fiche propre dans le catalogue. */
+  note?: string;
+  polygon: [number, number][];
+  /** Position de l'étiquette sur le plan 2D (% de l'image), dans une pièce de vie du logement. */
+  labelAt: [number, number];
+  pin3d: [number, number];
+};
+
+export type FloorPlan = {
+  image2d: string;
+  image3d: string;
+  spots: FloorSpot[];
+};
+
 export type FloorGroup = {
   key: string;
   label: string;
@@ -123,7 +172,10 @@ export type FloorGroup = {
   caption: string;
   bandHeight: number;
   accent: "stone" | "navy" | "gold";
+  /** Références du catalogue situées à ce niveau. */
   units: string[];
+  /** Plan d'étage interactif, quand le catalogue en fournit un en haute définition. */
+  plan?: FloorPlan;
 };
 
 const catalogueImage = (page: number) => `/catalogue/page-${String(page).padStart(2, "0")}.jpg`;
@@ -132,6 +184,111 @@ const cataloguePages: CataloguePage[] = Array.from({ length: 28 }, (_, index) =>
   page: index + 1,
   src: catalogueImage(index + 1),
 }));
+
+const planImage = (name: string) => `/images/el-bahdja/plans/${name}.webp`;
+
+/**
+ * Niveau de chaque référence, relevé sur les « repères » du catalogue (page de chaque fiche) :
+ * B1–B2 sur le plan de l'entre-sol, B3–B4 au rez-de-chaussée, B5–B7 au 1er étage (plan avec
+ * bureaux côté bloc A), A1–A3 aux étages courants, et les 4 duplex en partie haute.
+ */
+const levelByRef: Record<string, string> = {
+  B1: "entresol",
+  B2: "entresol",
+  B3: "rdc",
+  B4: "rdc",
+  B5: "premier",
+  B6: "premier",
+  B7: "premier",
+  A1: "courants",
+  A2: "courants",
+  A3: "courants",
+  A26: "duplex",
+  A27: "duplex",
+  B32: "duplex",
+  B33: "duplex",
+};
+
+function withPlans(seeds: ApartmentSeed[]): Apartment[] {
+  return seeds.map((seed) => ({
+    ...seed,
+    level: levelByRef[seed.ref],
+    plans: {
+      views3d: seed.isDuplex
+        ? [
+            { key: "bas", label: "Niveau bas", src: planImage(`${seed.ref}-3d-bas`) },
+            { key: "haut", label: "Niveau haut", src: planImage(`${seed.ref}-3d-haut`) },
+          ]
+        : [{ key: "3d", label: "Vue 3D", src: planImage(`${seed.ref}-3d`) }],
+      plan2d: planImage(`${seed.ref}-2d`),
+      locator: planImage(`${seed.ref}-repere`),
+    },
+  }));
+}
+
+/**
+ * Plan d'étage courant (catalogue, pages 11–12). Les polygones sont relevés sur les surlignages
+ * des « repères » du catalogue, en % de l'image ; les pastilles 3D sont les points orange du plan 3D.
+ * Sur ce plan, le bloc B est repéré B8, B9 et B10 alors que le catalogue ne détaille que B1–B7 :
+ * B8, B9 et B10 reprennent l'agencement de B5, B6 et B7 (même nombre de chambres, surfaces à ±3 m²).
+ */
+const courantFloorPlan: FloorPlan = {
+  image2d: planImage("etage-courant-2d"),
+  image3d: planImage("etage-courant-3d"),
+  spots: [
+    {
+      id: "A1",
+      label: "A1",
+      typeRef: "A1",
+      polygon: [[3.3, 1.5], [35.2, 1.5], [35.2, 21.0], [43.5, 21.5], [43.5, 40.0], [41.6, 41.8], [24.4, 41.8], [24.4, 31.5], [3.3, 31.5]],
+      labelAt: [14, 21],
+      pin3d: [14.9, 11.0],
+    },
+    {
+      id: "A2",
+      label: "A2",
+      typeRef: "A2",
+      polygon: [[2.1, 31.5], [24.4, 31.5], [24.4, 41.8], [30.6, 41.8], [30.6, 64.8], [23.6, 64.8], [23.6, 70.0], [2.1, 70.0]],
+      labelAt: [15, 40],
+      pin3d: [13.4, 45.5],
+    },
+    {
+      id: "A3",
+      label: "A3",
+      typeRef: "A3",
+      polygon: [[0.9, 70.0], [23.6, 70.0], [23.6, 64.8], [35.0, 64.8], [35.0, 100.0], [0.9, 100.0]],
+      labelAt: [16, 84],
+      pin3d: [12.8, 78.1],
+    },
+    {
+      id: "B10",
+      label: "B10",
+      typeRef: "B7",
+      note: "Plan type B7 (même agencement, surfaces à ±3 m²).",
+      polygon: [[67.1, 1.5], [99.2, 1.5], [99.2, 31.2], [72.4, 31.2], [72.4, 54.0], [60.3, 54.0], [60.3, 55.0], [57.5, 55.0], [57.5, 20.1], [67.1, 20.1]],
+      labelAt: [65, 36],
+      pin3d: [84.5, 11.4],
+    },
+    {
+      id: "B9",
+      label: "B9",
+      typeRef: "B6",
+      note: "Plan type B6 (même agencement, surfaces à ±3 m²).",
+      polygon: [[72.4, 31.2], [99.2, 31.2], [99.2, 70.1], [68.3, 70.1], [68.3, 67.2], [63.9, 67.2], [63.9, 54.0], [72.4, 54.0]],
+      labelAt: [80, 62],
+      pin3d: [84.6, 46.0],
+    },
+    {
+      id: "B8",
+      label: "B8",
+      typeRef: "B5",
+      note: "Plan type B5 (même agencement, surfaces à ±3 m²).",
+      polygon: [[51.5, 70.3], [63.9, 70.3], [63.9, 67.2], [68.3, 67.2], [68.3, 70.3], [86.2, 70.3], [86.2, 100.0], [51.5, 100.0]],
+      labelAt: [70, 82],
+      pin3d: [81.8, 79.0],
+    },
+  ],
+};
 
 export const residences: Residence[] = [
   {
@@ -150,26 +307,33 @@ export const residences: Residence[] = [
     heroScenes: [
       {
         key: "architecture",
-        src: "/images/el-bahdja/hero-building.jpg",
-        alt: "Résidence El Bahdja, tour contemporaine en pierre claire et bois, balcons filants et toit-terrasse végétalisé",
+        src: "/images/el-bahdja/render-materiaux.png",
+        focus: "50% 8%",
+        alt: "Résidence El Bahdja, vue d'angle : façade en pierre claire, bois et bronze, balcons filants et toit-terrasse",
         label: "Architecture",
         note: "Perspective architecturale · non contractuelle",
       },
       {
-        key: "interiors",
-        src: "/images/el-bahdja/interior-living-view.jpg",
-        alt: "Séjour haut standing avec vue dégagée sur le parc, cuisine et salon en enfilade",
-        label: "Intérieurs",
-        note: "Ambiance intérieure · illustration non contractuelle",
+        key: "terrasses",
+        src: "/images/el-bahdja/duplex-pool-terrace.jpg",
+        focus: "42% 50%",
+        alt: "Terrasse d'un duplex avec piscine privée, au coucher du soleil, vue dégagée sur le parc",
+        label: "Terrasses",
+        note: "Ambiance extérieure · illustration non contractuelle",
       },
       {
         key: "entree",
-        src: "/images/el-bahdja/lobby-entrance.jpg",
-        alt: "Entrée et hall de la Résidence El Bahdja, façade en pierre et enseigne Corail City",
+        src: "/images/el-bahdja/entrance-signage.jpg",
+        focus: "50% 40%",
+        alt: "Entrée de la Résidence El Bahdja : façade en pierre claire et enseigne illuminée",
         label: "Entrée",
         note: "Perspective architecturale · non contractuelle",
       },
     ],
+    cardImage: {
+      src: "/images/el-bahdja/render-facade.png",
+      alt: "Façade de la Résidence El Bahdja : tour R+10 en pierre claire et bois, hall d'entrée vitré au rez-de-chaussée",
+    },
     facts: [
       { label: "L'ESPACE DE VIVRE", value: "108", suffix: "m²", italic: "— 339" },
       { label: "14 RÉFÉRENCES", value: "F3 / F4 / F5", suffix: "& duplex" },
@@ -194,7 +358,7 @@ export const residences: Residence[] = [
       { key: "B", label: "Série B" },
       { key: "duplex", label: "Duplex & piscine" },
     ],
-    apartments: [
+    apartments: withPlans([
       {
         ref: "A1",
         area: 136.14,
@@ -503,37 +667,40 @@ export const residences: Residence[] = [
           { label: "Balcon 3", area: 6.89 },
         ],
       },
-    ],
+    ]),
     gallery: [
       {
         src: "/images/el-bahdja/interior-living-view.jpg",
         title: "Les espaces de vie",
         alt: "Séjour lumineux avec vue dégagée sur le parc",
+        shownElsewhere: true,
       },
       {
         src: "/images/el-bahdja/interior-kitchen.jpg",
         title: "Le cœur de la maison",
         alt: "Ambiance de cuisine équipée avec un îlot central",
+        shownElsewhere: true,
       },
       {
-        src: "/images/el-bahdja/interior-bedroom-master.jpg",
-        title: "La chambre principale",
-        alt: "Chambre avec coin salon, dressing et téléviseur intégré",
+        src: "/images/el-bahdja/interieur-cuisine-repas.jpg",
+        title: "Cuisine et coin repas",
+        alt: "Cuisine équipée en L avec four, micro-ondes et table de repas en marbre",
       },
       {
-        src: "/images/el-bahdja/interior-bedroom-twins-1.jpg",
+        src: "/images/el-bahdja/interieur-chambre-parentale.jpg",
+        title: "La chambre parentale",
+        alt: "Chambre parentale avec téléviseur intégré, tête de lit en bois et miroir ovale",
+        shownElsewhere: true,
+      },
+      {
+        src: "/images/el-bahdja/interieur-chambre-deux-lits.jpg",
         title: "Une chambre pour deux",
-        alt: "Chambre à deux lits jumeaux avec tête de lit sur mesure",
+        alt: "Chambre à deux lits avec rangements sur mesure, bureau et grande fenêtre",
       },
       {
-        src: "/images/el-bahdja/interior-bedroom-twins-2.jpg",
-        title: "Confort et intimité",
-        alt: "Chambre à deux lits avec coin bureau et grande fenêtre",
-      },
-      {
-        src: "/images/el-bahdja/interior-bedroom-study.jpg",
-        title: "Un coin bureau intégré",
-        alt: "Chambre avec bureau, écran et rangements sur mesure",
+        src: "/images/el-bahdja/interieur-chambre-led.jpg",
+        title: "Lumière et matières",
+        alt: "Chambre à deux lits avec éclairage LED, lames de bois et bureau suspendu",
       },
       {
         src: "/images/el-bahdja/interior-office.jpg",
@@ -546,11 +713,6 @@ export const residences: Residence[] = [
         alt: "Salle de bains en pierre avec douche à l'italienne et niches bois",
       },
       {
-        src: "/images/el-bahdja/interior-bathroom-suite.jpg",
-        title: "Salle d'eau attenante",
-        alt: "Douche vitrée et vasque suspendue en pierre grise",
-      },
-      {
         src: "/images/el-bahdja/interior-bathroom-ensuite.jpg",
         title: "Une salle de bains signée",
         alt: "Douche à l'italienne, marbre blanc et vasque bois foncé",
@@ -559,16 +721,19 @@ export const residences: Residence[] = [
         src: "/images/el-bahdja/interior-wc.jpg",
         title: "Sanitaires haut de gamme",
         alt: "WC suspendu japonais et rangements sur mesure",
+        slideshowOnly: true,
       },
       {
         src: "/images/el-bahdja/lobby-entrance.jpg",
         title: "Une entrée singulière",
         alt: "Façade et entrée de la Résidence El Bahdja",
+        shownElsewhere: true,
       },
       {
         src: "/images/el-bahdja/entrance-signage.jpg",
         title: "Une signature Corail City",
         alt: "Enseigne illuminée de la Résidence El Bahdja à l'entrée, façade en pierre claire",
+        shownElsewhere: true,
       },
       {
         src: "/images/el-bahdja/render-facade.png",
@@ -579,6 +744,13 @@ export const residences: Residence[] = [
         src: "/images/el-bahdja/render-materiaux.png",
         title: "Pierre et bronze",
         alt: "Résidence El Bahdja, détail de matières en pierre et bronze",
+        shownElsewhere: true,
+      },
+      {
+        src: "/images/el-bahdja/duplex-pool-terrace.jpg",
+        title: "Les terrasses avec piscine",
+        alt: "Terrasse d'un duplex avec piscine privée, au coucher du soleil",
+        shownElsewhere: true,
       },
     ],
     details: {
@@ -598,7 +770,7 @@ export const residences: Residence[] = [
         alt: "Entrée et hall de la résidence El Bahdja",
         label: "02 / LES ESPACES COMMUNS",
         caption: "L'accueil, avec attention.",
-        galleryIndex: 11,
+        galleryIndex: 10,
       },
       accordion: [
         {
@@ -634,8 +806,8 @@ export const residences: Residence[] = [
         "depuis le logement ou le smartphone.",
         "La technologie se fait oublier.",
       ],
-      image: "/images/el-bahdja/duplex-pool-terrace.jpg",
-      imageAlt: "Terrasse d'un duplex Corail City avec piscine privée, vue dégagée sur le parc au coucher du soleil",
+      image: "/images/el-bahdja/interieur-chambre-parentale.jpg",
+      imageAlt: "Chambre parentale connectée : téléviseur intégré, éclairage d'ambiance et rangements sur mesure",
       benefits: [
         {
           title: "Une maison connectée",
@@ -690,7 +862,7 @@ export const residences: Residence[] = [
         key: "entresol",
         label: "1er entre-sol",
         floorLabel: "S-SOL",
-        caption: "Parking et accès résidents",
+        caption: "Niveau du parking, avec deux logements côté bloc B",
         bandHeight: 1,
         accent: "navy",
         units: ["B1", "B2"],
@@ -699,7 +871,7 @@ export const residences: Residence[] = [
         key: "rdc",
         label: "Rez-de-chaussée",
         floorLabel: "RDC",
-        caption: "Hall, réception et premiers logements",
+        caption: "Hall, réception et deux logements du bloc B",
         bandHeight: 1,
         accent: "navy",
         units: ["B3", "B4"],
@@ -708,19 +880,20 @@ export const residences: Residence[] = [
         key: "premier",
         label: "1er étage",
         floorLabel: "1",
-        caption: "Vue dégagée sur le quartier",
+        caption: "Trois logements du bloc B, avec vue dégagée sur le quartier",
         bandHeight: 1,
         accent: "stone",
-        units: ["B6"],
+        units: ["B5", "B6", "B7"],
       },
       {
         key: "courants",
         label: "Étages courants",
         floorLabel: "2 — 9",
-        caption: "Typologies répétées du 2e au 9e étage",
+        caption: "Six logements par niveau, trois par bloc, répétés du 2e au 9e étage",
         bandHeight: 8,
         accent: "stone",
-        units: ["A1", "A2", "A3", "B5", "B7"],
+        units: ["A1", "A2", "A3"],
+        plan: courantFloorPlan,
       },
       {
         key: "duplex",

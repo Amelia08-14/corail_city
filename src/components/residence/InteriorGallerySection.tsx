@@ -21,12 +21,26 @@ export function InteriorGallerySection({
           </h2>
         </div>
         <p className="max-w-[365px] text-sm leading-loose text-muted">
-          {residence.gallery.length} visuels d&apos;ambiance : chambres, salles de bains, espaces communs et façade.
-          Cliquez sur une image pour l&apos;agrandir.
+          Cuisine, chambres, bureau, salles de bains et façade : cliquez sur une image pour l&apos;agrandir et parcourir
+          tous les visuels de la résidence.
         </p>
       </Reveal>
 
-      <InteriorGalleryGrid residence={residence} onOpen={onOpenGallery} />
+      <InteriorGalleryGrid
+        residence={residence}
+        skipFeatured
+        indices={[2, 7, 8, 6, 12, 4, 5]}
+        spans={[
+          "md:col-span-2 md:row-span-2",
+          "md:col-span-1",
+          "md:col-span-1",
+          "md:col-span-1",
+          "md:col-span-1",
+          "md:col-span-2",
+          "md:col-span-2",
+        ]}
+        onOpen={onOpenGallery}
+      />
     </section>
   );
 }

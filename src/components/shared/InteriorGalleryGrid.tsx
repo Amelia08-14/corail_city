@@ -16,19 +16,28 @@ const SPANS = [
 
 export function InteriorGalleryGrid({
   residence,
-  limit,
+  indices,
+  skipFeatured,
+  spans = SPANS,
   onOpen,
 }: {
   residence: Residence;
-  limit?: number;
+  /** Indices (dans residence.gallery) des visuels à afficher, dans cet ordre. */
+  indices?: number[];
+  /** Écarte les visuels déjà mis en avant ailleurs sur la page, pour ne pas les répéter. */
+  skipFeatured?: boolean;
+  /** Emprise de chaque vignette (classes de grille), pour composer une mosaïque sans trou. */
+  spans?: string[];
   onOpen?: (index: number) => void;
 }) {
-  const images = limit ? residence.gallery.slice(0, limit) : residence.gallery;
+  const items = (indices ?? residence.gallery.map((_, index) => index))
+    .map((index) => ({ image: residence.gallery[index], index }))
+    .filter(({ image }) => image && !(skipFeatured && (image.shownElsewhere || image.slideshowOnly)));
 
   return (
-    <div className="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:grid-cols-4 md:gap-4">
-      {images.map((image, index) => {
-        const span = SPANS[index % SPANS.length];
+    <div className="grid auto-rows-[160px] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[200px] md:grid-cols-4 md:gap-4">
+      {items.map(({ image, index }, position) => {
+        const span = spans[position % spans.length];
         const content = (
           <>
             <Image

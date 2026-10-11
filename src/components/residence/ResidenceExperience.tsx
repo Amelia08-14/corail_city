@@ -7,7 +7,7 @@ import { FactsStrip } from "./FactsStrip";
 import { Manifesto } from "./Manifesto";
 import { LivingFeature } from "./LivingFeature";
 import { ApartmentsCatalog } from "./ApartmentsCatalog";
-import { FloorSelector } from "./FloorSelector";
+import { FloorExplorer } from "./FloorExplorer";
 import { ApartmentDialog } from "./ApartmentDialog";
 import { GalleryDialog } from "./GalleryDialog";
 import { SmartHome } from "./SmartHome";
@@ -54,7 +54,7 @@ export function ResidenceExperience({ residence }: { residence: Residence }) {
       <Manifesto residence={residence} />
       <LivingFeature residence={residence} onOpenGallery={openGallery} />
       <ApartmentsCatalog residence={residence} onSelectApartment={setApartmentRef} />
-      <FloorSelector residence={residence} onSelectApartment={setApartmentRef} />
+      <FloorExplorer residence={residence} onInquire={inquireApartment} />
       <SmartHome residence={residence} />
       <SerenitySection residence={residence} />
       <DetailsSection residence={residence} onOpenGallery={openGallery} />

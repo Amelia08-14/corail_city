@@ -18,11 +18,15 @@ export function InteriorsTeaser() {
           </h2>
         </div>
         <TextLink href={`/residences/${residence.slug}#galerie`} className="text-sm">
-          Voir les {residence.gallery.length} visuels d&apos;{residence.shortName} <span aria-hidden>↗</span>
+          Voir tous les visuels d&apos;{residence.shortName} <span aria-hidden>↗</span>
         </TextLink>
       </Reveal>
 
-      <InteriorGalleryGrid residence={residence} limit={6} />
+      <InteriorGalleryGrid
+        residence={residence}
+        indices={[0, 2, 3, 7, 5]}
+        spans={["md:col-span-2 md:row-span-2", "md:col-span-1", "md:col-span-1", "md:col-span-1", "md:col-span-1"]}
+      />
     </section>
   );
 }

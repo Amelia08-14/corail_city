@@ -150,7 +150,7 @@ export function SmartHome({ residence }: { residence: Residence }) {
             </button>
 
             <div className="absolute bottom-3 left-0 right-0 text-center text-[0.55rem] leading-relaxed text-white/70">
-              Terrasse d&apos;un duplex avec piscine privée · illustration non contractuelle
+              Chambre parentale · illustration non contractuelle
             </div>
           </div>
 

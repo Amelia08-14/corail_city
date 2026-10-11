@@ -25,11 +25,11 @@ export function ResidencesShowcase() {
             >
               <div className="relative h-[360px] overflow-hidden">
                 <Image
-                  src={residence.heroScenes[0].src}
-                  alt={residence.heroScenes[0].alt}
+                  src={residence.cardImage.src}
+                  alt={residence.cardImage.alt}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition duration-700 group-hover:scale-105"
+                  className="object-cover object-[50%_16%] transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#02172ac9] via-transparent to-transparent" />
                 <span className="absolute left-6 top-6 text-xs tracking-[0.15em] text-white">

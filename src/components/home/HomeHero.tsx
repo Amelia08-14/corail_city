@@ -1,50 +1,41 @@
-import Image from "next/image";
+import { ImmersiveHero } from "@/components/hero/ImmersiveHero";
 import { residences } from "@/lib/residences";
 
 export function HomeHero() {
   const residence = residences[0];
+  const areas = residence.apartments.map((apartment) => apartment.area);
+  const minArea = Math.floor(Math.min(...areas));
+  const maxArea = Math.ceil(Math.max(...areas));
 
   return (
-    <section className="hero-shell" id="accueil" aria-labelledby="hero-title">
-      <div className="hero-sky" aria-hidden />
-      <div className="hero-wordmark">CORAIL CITY</div>
-      <div className="hero-stage">
-        <Image
-          src="/images/brand/hero-el-bahdja.jpg"
-          alt="Résidence El Bahdja au coucher du soleil, quartier de Tixeraïne, vue dégagée sur le parc"
-          fill
-          priority
-          sizes="100vw"
-          className="hero-image"
-        />
-      </div>
-      <div className="hero-shade" aria-hidden />
-      <div className="hero-coordinate">
-        <span className="h-px w-8 flex-shrink-0 bg-cyan" /> ALGER · PROMOTEUR IMMOBILIER
-      </div>
-      <div className="hero-copy">
-        <p className="mb-5 text-xs tracking-[0.22em] text-[#e0e9ef]">DES LIEUX DE VIE, PENSÉS AUTREMENT.</p>
-        <h1 id="hero-title" className="text-[clamp(2.85rem,4.1vw,4.45rem)] leading-[1.06] tracking-tighter">
-          Construire l&apos;Algérie
-          <br />
-          <em className="font-display text-white">de demain.</em>
-        </h1>
-        <p className="mt-5 max-w-md text-sm leading-relaxed text-[#e4e9ee]">
-          Corail City conçoit des résidences contemporaines à Alger, où l&apos;architecture, la lumière et le confort
-          intelligent redéfinissent le quotidien.
-        </p>
-        <a href="#residences" className="hero-explore mt-6 inline-flex items-center gap-3 text-xs">
-          <span className="circle-arrow" aria-hidden>
-            ↓
-          </span>
-          <span>Découvrir nos résidences</span>
-        </a>
-      </div>
-      <div className="hero-bottomline">
-        <span>UNE SIGNATURE CORAIL CITY</span>
-        <span>Projection d&apos;ambiance · non contractuelle</span>
-        <span>{residence.shortName.toUpperCase()}</span>
-      </div>
-    </section>
+    <ImmersiveHero
+      eyebrow={`RÉSIDENCE ${residence.shortName.toUpperCase()} · ${residence.city.toUpperCase()}`}
+      title={["Construire", "l'Algérie"]}
+      emphasis="de demain."
+      description="Corail City conçoit des résidences contemporaines où l'architecture, la lumière et le confort intelligent redéfinissent le quotidien."
+      primary={{ href: `/residences/${residence.slug}`, label: `Découvrir ${residence.shortName}` }}
+      secondary={{ href: `/residences/${residence.slug}/catalogue`, label: "Feuilleter le catalogue" }}
+      stats={[
+        { value: String(residence.apartments.length), label: "références, du F3 au duplex" },
+        { value: `${minArea}–${maxArea}`, unit: "m²", label: "de surfaces, terrasses incluses" },
+        { value: residence.buildingProfile.replace("+Attique", ""), label: "plus l'attique, à Saïd Hamdine" },
+      ]}
+      scenes={[
+        {
+          key: "facade",
+          src: "/images/brand/hero-el-bahdja.jpg",
+          alt: "Résidence El Bahdja au coucher du soleil : tour en pierre claire et bois dans un cadre arboré, à Saïd Hamdine, Alger",
+          note: "Perspective d'ambiance · non contractuelle",
+          focus: "50% 38%",
+        },
+      ]}
+      card={{
+        cta: "VISITER LA RÉSIDENCE",
+        title: residence.name,
+        subtitle: "Plans, 3D et surfaces",
+        href: `/residences/${residence.slug}#etages`,
+        thumb: { src: "/images/el-bahdja/entrance-signage.jpg", alt: "Entrée de la Résidence El Bahdja, enseigne illuminée" },
+      }}
+    />
   );
 }
