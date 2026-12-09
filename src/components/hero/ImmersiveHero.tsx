@@ -85,7 +85,8 @@ export function ImmersiveHero({ eyebrow, title, emphasis, description, primary, 
               src={item.src}
               alt={item.alt}
               fill
-              priority={index === 0}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
               sizes="(min-width: 901px) 72vw, 100vw"
               className={`im-hero-scene ${index === sceneIndex ? "is-active" : ""}`}
               style={{ objectPosition: item.focus }}

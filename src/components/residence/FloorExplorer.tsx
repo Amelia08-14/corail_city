@@ -90,7 +90,6 @@ export function FloorExplorer({
             fill
             sizes="300px"
             className="object-contain"
-            priority
           />
           {markers.map(({ group, centerPercent }) => (
             <button

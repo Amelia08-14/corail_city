@@ -894,8 +894,8 @@ export const residences: Residence[] = [
     },
     smartHome: {
       eyebrow: "DOMOTIQUE",
-      title: "Lumière, volets, clim :",
-      titleEmphasis: "tout se règle du téléphone.",
+      title: "Lumière, volets et clim",
+      titleEmphasis: "se règlent depuis le téléphone.",
       intro: [
         "Éclairage, volets roulants et scénarios",
         "se commandent depuis l'appartement ou le smartphone.",

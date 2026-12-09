@@ -48,7 +48,7 @@ export function Header() {
   return (
     <header className="site-header flex h-[72px] items-center justify-between gap-6 px-4">
       <Link href="/" className="brand w-[90px] flex-shrink-0" aria-label="Corail City, accueil">
-        <Image src="/brand/logo.svg" alt="Corail City Immobilier" width={90} height={68} priority />
+        <Image src="/brand/logo.svg" alt="Corail City Immobilier" width={90} height={68} loading="eager" style={{ height: "auto" }} />
       </Link>
 
       <nav className="desktop-nav hidden items-center gap-6 rounded-full px-6 py-4 text-xs md:flex" aria-label="Navigation principale">

@@ -16,7 +16,7 @@ export function Footer({ onOpenLegal }: { onOpenLegal: () => void }) {
 
         <div className="flex flex-wrap items-center gap-10 border-b border-white/20 py-9">
           <Link href="/" className="w-[90px] flex-shrink-0" aria-label="Corail City, accueil">
-            <Image src="/brand/logo.svg" alt="Corail City Immobilier" width={90} height={68} className="brightness-0 invert" />
+            <Image src="/brand/logo.svg" alt="Corail City Immobilier" width={90} height={68} className="brightness-0 invert" style={{ height: "auto" }} />
           </Link>
           <p className="font-display text-3xl leading-tight text-[#f5f2ed]">
             Promoteur immobilier
