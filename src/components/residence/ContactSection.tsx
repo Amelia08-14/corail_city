@@ -82,13 +82,13 @@ export function ContactSection({
       <div>
         <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">NOUS CONTACTER</p>
         <h2 className="mb-7 text-[clamp(2.5rem,4.5vw,3.8rem)] leading-[1.1] tracking-tighter">
-          Et si tout
+          Un appartement
           <br />
-          <em className="font-display">commençait ici ?</em>
+          <em className="font-display">vous intéresse ?</em>
         </h2>
         <p className="max-w-md text-sm leading-relaxed text-muted">
-          Un appartement vous intéresse ? Notre équipe vous accompagne dans votre projet et vous renseigne sur les
-          disponibilités.
+          Donnez-nous la typologie qui vous intéresse : nous vous rappelons avec les prix, les disponibilités
+          et un créneau de visite.
         </p>
         <a href={company.phoneHref} className="mt-8 flex items-center gap-6 text-2xl tracking-tight">
           {company.phone} <span className="text-xl">↗</span>
