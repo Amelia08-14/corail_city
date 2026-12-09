@@ -83,7 +83,7 @@ export function SmartHome({ residence }: { residence: Residence }) {
   }
 
   return (
-    <section className="relative mx-[14px] overflow-hidden rounded-[22px] bg-[#e3e9ed] pb-16" id="art-de-vivre">
+    <section className="relative mx-[14px] overflow-hidden rounded-[22px] bg-[#ede9e3] pb-16" id="art-de-vivre">
       <div className="wrap relative max-w-[1480px]">
         <Reveal className="max-w-[550px] pt-16">
           <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">{residence.smartHome.eyebrow}</p>
@@ -92,7 +92,7 @@ export function SmartHome({ residence }: { residence: Residence }) {
             <br />
             <em className="font-display">{residence.smartHome.titleEmphasis}</em>
           </h2>
-          <div className="mt-6 max-w-[355px] text-sm leading-loose text-[#637682]">
+          <div className="mt-6 max-w-[355px] text-sm leading-loose text-[#7e7267]">
             {residence.smartHome.intro.map((line) => (
               <p key={line} className="m-0">
                 {line}
@@ -154,15 +154,15 @@ export function SmartHome({ residence }: { residence: Residence }) {
             </div>
           </div>
 
-          <div className="flex w-full max-w-[340px] flex-col justify-center rounded-[17px] border border-white/70 bg-white/70 p-6 shadow-[0_20px_65px_#2942540c] backdrop-blur-xl">
-            <div className="flex items-center gap-3 border-b border-[#aabbc930] pb-5">
+          <div className="flex w-full max-w-[340px] flex-col justify-center rounded-[17px] border border-white/70 bg-white/70 p-6 shadow-[0_20px_65px_#313e4c0c] backdrop-blur-xl">
+            <div className="flex items-center gap-3 border-b border-[#c9bdaa30] pb-5">
               <span className="grid h-10 w-10 place-items-center rounded-[10px] bg-navy text-xl text-white">✳</span>
               <div>
-                <span className="text-[0.5rem] tracking-[0.15em] text-[#8a99a4]">SMART LIVING</span>
+                <span className="text-[0.5rem] tracking-[0.15em] text-[#a1978d]">SMART LIVING</span>
                 <h3 className="mt-1 text-[0.8125rem] font-medium tracking-tight">Le confort, en un geste.</h3>
               </div>
             </div>
-            <p className="mb-3 mt-5 text-[0.625rem] text-[#6d8190]">Explorez une ambiance</p>
+            <p className="mb-3 mt-5 text-[0.625rem] text-[#8b7e72]">Explorez une ambiance</p>
             <div className="grid grid-cols-3 gap-2" role="group" aria-label="Scénarios d'ambiance">
               {(Object.keys(AMBIENCES) as Mode[]).map((key) => (
                 <button
@@ -171,7 +171,7 @@ export function SmartHome({ residence }: { residence: Residence }) {
                   aria-pressed={mode === key}
                   onClick={() => selectMode(key)}
                   className={`flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-lg border text-[0.575rem] transition ${
-                    mode === key ? "border-navy bg-navy text-white" : "border-[#ccdae377] bg-white/40 text-[#6d8190]"
+                    mode === key ? "border-navy bg-navy text-white" : "border-[#e3dacc77] bg-white/40 text-[#8b7e72]"
                   }`}
                 >
                   <span className="text-xl">{AMBIENCES[key].icon}</span>
@@ -180,7 +180,7 @@ export function SmartHome({ residence }: { residence: Residence }) {
               ))}
             </div>
             <div className="mt-5">
-              <label className="mb-3 flex justify-between text-[0.6rem] text-[#4f6c82]">
+              <label className="mb-3 flex justify-between text-[0.6rem] text-[#73685e]">
                 <span>Ambiance lumineuse</span>
                 <output className="text-navy">{light} %</output>
               </label>
@@ -194,19 +194,19 @@ export function SmartHome({ residence }: { residence: Residence }) {
                 className="h-[3px] w-full accent-navy"
               />
             </div>
-            <p className="mt-4 min-h-[54px] text-[0.65rem] leading-relaxed text-[#5e7587]" aria-live="polite">
+            <p className="mt-4 min-h-[54px] text-[0.65rem] leading-relaxed text-[#7e7267]" aria-live="polite">
               {description}
             </p>
-            <span className="mt-2 block text-[0.45rem] tracking-[0.06em] text-[#8499a8]">Démonstration d&apos;ambiance</span>
+            <span className="mt-2 block text-[0.45rem] tracking-[0.06em] text-[#a0968c]">Démonstration d&apos;ambiance</span>
           </div>
         </div>
 
-        <div className="grid gap-8 border-t border-[#b8c7d26b] pt-8 sm:grid-cols-3">
+        <div className="grid gap-8 border-t border-[#d2c8b86b] pt-8 sm:grid-cols-3">
           {residence.smartHome.benefits.map((benefit, index) => (
             <div key={benefit.title}>
-              <span className="text-[0.575rem] text-[#879eaf]">{String(index + 1).padStart(2, "0")}</span>
+              <span className="text-[0.575rem] text-[#a59b91]">{String(index + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 text-base font-medium tracking-tight">{benefit.title}</h3>
-              <p className="mt-2 text-sm leading-loose text-[#718594]">{benefit.body}</p>
+              <p className="mt-2 text-sm leading-loose text-[#8f8276]">{benefit.body}</p>
             </div>
           ))}
         </div>

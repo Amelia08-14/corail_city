@@ -12,7 +12,7 @@ export function ConceptSection() {
           <span className="gold-rule" /> DU CROQUIS AU PROJET
         </p>
         <h2 className="text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[1.1] tracking-tighter">
-          Avant les plans d&apos;exécution,
+          Avant les plans,
           <br />
           <em className="font-display">il y a eu ce croquis.</em>
         </h2>
@@ -44,7 +44,7 @@ export function ConceptSection() {
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#02172ab0] via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#11161bb0] via-transparent to-transparent" />
           </div>
           <span className="absolute left-5 top-5 text-xs tracking-[0.15em] text-white">02 · LE PROJET</span>
         </Reveal>

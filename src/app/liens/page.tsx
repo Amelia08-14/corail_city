@@ -48,9 +48,9 @@ export default function LiensPage() {
           href={company.siteUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex min-h-[96px] items-center gap-4 overflow-hidden rounded-[22px] bg-navy px-5 py-5 text-white shadow-[0_18px_44px_rgba(9,56,110,0.4)] ring-2 ring-cyan/60 transition hover:-translate-y-0.5 hover:bg-navy-light active:scale-[0.98]"
+          className="group relative flex min-h-[96px] items-center gap-4 overflow-hidden rounded-[22px] bg-navy px-5 py-5 text-white shadow-[0_18px_44px_rgba(28,38,49,0.4)] ring-2 ring-cyan/60 transition hover:-translate-y-0.5 hover:bg-navy-light active:scale-[0.98]"
         >
-          <span className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[radial-gradient(circle,#33cbff40,transparent_70%)]" aria-hidden />
+          <span className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[radial-gradient(circle,#c3a46b40,transparent_70%)]" aria-hidden />
           <span className="relative grid h-14 w-14 flex-shrink-0 place-items-center rounded-full bg-cyan text-navy [&>svg]:h-7 [&>svg]:w-7">
             {linkIcons.globe}
           </span>
@@ -68,7 +68,7 @@ export default function LiensPage() {
         <section aria-label="Actions rapides" className="grid grid-cols-2 gap-3">
           <a
             href={company.phoneHref}
-            className="flex min-h-[104px] flex-col justify-between rounded-2xl bg-navy p-4 text-white shadow-[0_12px_30px_rgba(9,56,110,0.28)] transition hover:bg-navy-light active:scale-[0.97]"
+            className="flex min-h-[104px] flex-col justify-between rounded-2xl bg-navy p-4 text-white shadow-[0_12px_30px_rgba(28,38,49,0.28)] transition hover:bg-navy-light active:scale-[0.97]"
           >
             <span className="grid h-11 w-11 place-items-center rounded-full bg-cyan text-navy [&>svg]:h-5 [&>svg]:w-5">{linkIcons.phone}</span>
             <span>
@@ -80,7 +80,7 @@ export default function LiensPage() {
             href={residence.address.placeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[104px] flex-col justify-between rounded-2xl border-2 border-navy bg-white p-4 text-navy shadow-[0_12px_30px_rgba(9,56,110,0.12)] transition hover:bg-ice active:scale-[0.97]"
+            className="flex min-h-[104px] flex-col justify-between rounded-2xl border-2 border-navy bg-white p-4 text-navy shadow-[0_12px_30px_rgba(28,38,49,0.12)] transition hover:bg-ice active:scale-[0.97]"
           >
             <span className="grid h-11 w-11 place-items-center rounded-full bg-navy text-white [&>svg]:h-5 [&>svg]:w-5">{linkIcons.pin}</span>
             <span>
@@ -106,7 +106,7 @@ export default function LiensPage() {
         {/* Coordonnées */}
         <section
           aria-label="Coordonnées"
-          className="relative mt-1 overflow-hidden rounded-[22px] bg-navy px-5 pb-3 pt-5 text-white shadow-[0_20px_50px_rgba(9,56,110,0.3)]"
+          className="relative mt-1 overflow-hidden rounded-[22px] bg-navy px-5 pb-3 pt-5 text-white shadow-[0_20px_50px_rgba(28,38,49,0.3)]"
         >
           <span className="block h-0.5 w-8 bg-gold" aria-hidden />
           <h2 className="mt-3 text-[1.35rem] font-bold uppercase tracking-tight">Coordonnées</h2>

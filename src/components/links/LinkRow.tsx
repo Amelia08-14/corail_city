@@ -21,7 +21,7 @@ export function LinkRow({
       rel={external ? "noopener noreferrer" : undefined}
       className="group flex min-h-[72px] items-center gap-4 border-b border-white/15 py-3.5 last:border-b-0 active:bg-white/5"
     >
-      <span className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-full bg-cyan text-navy shadow-[0_0_0_4px_#33cbff26] transition group-hover:scale-105">
+      <span className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-full bg-cyan text-navy shadow-[0_0_0_4px_#c3a46b26] transition group-hover:scale-105">
         {linkIcons[icon]}
       </span>
       <span className="min-w-0 flex-1">

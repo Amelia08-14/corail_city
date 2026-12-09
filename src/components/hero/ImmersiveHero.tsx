@@ -185,7 +185,7 @@ export function ImmersiveHero({ eyebrow, title, emphasis, description, primary, 
                   onClick={() => setSceneIndex(index)}
                 >
                   <Image src={item.src} alt="" width={140} height={90} className="h-full w-full object-cover" style={{ objectPosition: item.focus }} />
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#02172acc] to-transparent px-2 pb-1.5 pt-4 text-left text-[0.58rem] font-semibold tracking-[0.06em] text-white">
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#11161bcc] to-transparent px-2 pb-1.5 pt-4 text-left text-[0.58rem] font-semibold tracking-[0.06em] text-white">
                     {item.label}
                   </span>
                 </button>

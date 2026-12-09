@@ -61,7 +61,7 @@ export function Manifesto({ residence }: { residence: Residence }) {
         <div className="mt-9 grid grid-cols-1 items-end gap-8 md:grid-cols-[1fr_auto]">
           <p className="max-w-xl text-sm leading-loose text-muted">{residence.manifesto.paragraph}</p>
           <TextLink href={residence.catalogPdf} download className="whitespace-nowrap text-xs">
-            Découvrir le catalogue <span aria-hidden>↗</span>
+            Découvrir le catalogue
           </TextLink>
         </div>
       </div>

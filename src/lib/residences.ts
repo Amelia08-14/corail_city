@@ -321,14 +321,6 @@ export const residences: Residence[] = [
         label: "Terrasses",
         note: "Ambiance extérieure · illustration non contractuelle",
       },
-      {
-        key: "entree",
-        src: "/images/el-bahdja/entrance-signage.jpg",
-        focus: "50% 40%",
-        alt: "Entrée de la Résidence El Bahdja : façade en pierre claire et enseigne illuminée",
-        label: "Entrée",
-        note: "Perspective architecturale · non contractuelle",
-      },
     ],
     cardImage: {
       src: "/images/el-bahdja/render-facade.png",
@@ -676,12 +668,6 @@ export const residences: Residence[] = [
         shownElsewhere: true,
       },
       {
-        src: "/images/el-bahdja/interior-kitchen.jpg",
-        title: "Le cœur de la maison",
-        alt: "Ambiance de cuisine équipée avec un îlot central",
-        shownElsewhere: true,
-      },
-      {
         src: "/images/el-bahdja/interieur-cuisine-repas.jpg",
         title: "Cuisine et coin repas",
         alt: "Cuisine équipée en L avec four, micro-ondes et table de repas en marbre",
@@ -724,18 +710,6 @@ export const residences: Residence[] = [
         slideshowOnly: true,
       },
       {
-        src: "/images/el-bahdja/lobby-entrance.jpg",
-        title: "Une entrée singulière",
-        alt: "Façade et entrée de la Résidence El Bahdja",
-        shownElsewhere: true,
-      },
-      {
-        src: "/images/el-bahdja/entrance-signage.jpg",
-        title: "Une signature Corail City",
-        alt: "Enseigne illuminée de la Résidence El Bahdja à l'entrée, façade en pierre claire",
-        shownElsewhere: true,
-      },
-      {
         src: "/images/el-bahdja/render-facade.png",
         title: "Façade contemporaine",
         alt: "Résidence El Bahdja, façade contemporaine en pierre claire et bois",
@@ -759,17 +733,17 @@ export const residences: Residence[] = [
       titleEmphasis: "avec l'appartement.",
       intro: "L'essentiel est ici. Le détail complet, lot par lot, est dans le catalogue.",
       mainPhoto: {
-        src: "/images/el-bahdja/interior-kitchen.jpg",
-        alt: "Cuisine contemporaine avec îlot central",
-        label: "LES INTÉRIEURS",
+        src: "/images/el-bahdja/interieur-cuisine-repas.jpg",
+        alt: "Cuisine équipée en L avec four, micro-ondes et table de repas",
+        label: "LA CUISINE",
         caption: "Cuisine livrée équipée : four, plaque, hotte et micro-ondes.",
         galleryIndex: 1,
       },
       sidePhoto: {
-        src: "/images/el-bahdja/lobby-entrance.jpg",
-        alt: "Entrée et hall de la résidence El Bahdja",
-        label: "LES ESPACES COMMUNS",
-        caption: "Hall en marbre avec comptoir de réception.",
+        src: "/images/el-bahdja/render-materiaux.png",
+        alt: "Résidence El Bahdja, détail de façade en pierre claire, bois et bronze",
+        label: "LA FAÇADE",
+        caption: "Pierre claire, bois et bronze.",
         galleryIndex: 10,
       },
       accordion: [

@@ -70,9 +70,9 @@ export function FloorExplorer({
             <span className="gold-rule" /> LE PROJET, NIVEAU PAR NIVEAU
           </p>
           <h2 className="text-[clamp(2.3rem,4vw,3.6rem)] leading-[1.1] tracking-tighter">
-            Choisissez votre étage.
+            Étage par étage,
             <br />
-            <em className="font-display">Entrez dans l&apos;appartement.</em>
+            <em className="font-display">logement par logement.</em>
           </h2>
         </div>
         <p className="max-w-[400px] text-sm leading-loose text-muted">
@@ -165,8 +165,8 @@ export function FloorExplorer({
                         onMouseEnter={() => setHovered(spot.id)}
                         onMouseLeave={() => setHovered(null)}
                         className="cursor-pointer outline-none transition-[fill,stroke] duration-200"
-                        fill={active ? "rgba(51,203,255,0.38)" : hover ? "rgba(9,56,110,0.22)" : "rgba(9,56,110,0.05)"}
-                        stroke={active ? "#09386e" : hover ? "#0f4c8c" : "rgba(9,56,110,0.45)"}
+                        fill={active ? "rgba(195,164,107,0.38)" : hover ? "rgba(28,38,49,0.22)" : "rgba(28,38,49,0.05)"}
+                        stroke={active ? "#2e3b49" : hover ? "#554e46" : "rgba(28,38,49,0.45)"}
                         strokeWidth={active ? 3 : 1.5}
                         strokeLinejoin="round"
                       />
@@ -183,7 +183,7 @@ export function FloorExplorer({
                         key={spot.id}
                         aria-hidden
                         style={{ left: `${cx}%`, top: `${cy}%` }}
-                        className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-1 text-[0.7rem] font-bold tracking-[0.04em] shadow-[0_3px_10px_rgba(9,56,110,0.25)] sm:text-sm ${
+                        className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-1 text-[0.7rem] font-bold tracking-[0.04em] shadow-[0_3px_10px_rgba(28,38,49,0.25)] sm:text-sm ${
                           active ? "bg-navy text-white" : "bg-white text-navy"
                         }`}
                       >
@@ -201,7 +201,7 @@ export function FloorExplorer({
                         aria-pressed={active}
                         aria-label={`Logement ${spot.label}`}
                         style={{ left: `${spot.pin3d[0]}%`, top: `${spot.pin3d[1]}%` }}
-                        className={`absolute grid h-9 min-w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full px-2 text-[0.7rem] font-bold shadow-[0_4px_14px_rgba(9,56,110,0.35)] ring-2 transition sm:h-11 sm:min-w-11 sm:text-sm ${
+                        className={`absolute grid h-9 min-w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full px-2 text-[0.7rem] font-bold shadow-[0_4px_14px_rgba(28,38,49,0.35)] ring-2 transition sm:h-11 sm:min-w-11 sm:text-sm ${
                           active ? "bg-navy text-white ring-cyan" : "bg-gold text-navy ring-white hover:scale-110"
                         }`}
                       >
@@ -241,7 +241,7 @@ export function FloorExplorer({
                   onMouseEnter={() => setHovered(item.id)}
                   onMouseLeave={() => setHovered(null)}
                   className={`flex items-center justify-between rounded-lg px-4 py-3 text-left transition ${
-                    active ? "bg-navy text-white shadow-[0_8px_20px_rgba(9,56,110,0.25)]" : "bg-white hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(9,56,110,0.12)]"
+                    active ? "bg-navy text-white shadow-[0_8px_20px_rgba(28,38,49,0.25)]" : "bg-white hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(28,38,49,0.12)]"
                   }`}
                 >
                   <span>

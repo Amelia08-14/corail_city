@@ -15,9 +15,9 @@ export function InteriorGallerySection({
         <div>
           <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">LA GALERIE</p>
           <h2 className="text-[clamp(2.3rem,4vw,3.6rem)] leading-[1.1] tracking-tighter">
-            Chaque pièce,
+            Les visuels
             <br />
-            <em className="font-display">en image.</em>
+            <em className="font-display">de la résidence.</em>
           </h2>
         </div>
         <p className="max-w-[365px] text-sm leading-loose text-muted">
@@ -29,7 +29,7 @@ export function InteriorGallerySection({
       <InteriorGalleryGrid
         residence={residence}
         skipFeatured
-        indices={[2, 7, 8, 6, 12, 4, 5]}
+        indices={[1, 6, 7, 5, 9, 3, 4]}
         spans={[
           "md:col-span-2 md:row-span-2",
           "md:col-span-1",

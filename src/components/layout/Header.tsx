@@ -60,7 +60,7 @@ export function Header() {
       </nav>
 
       <a href="#contact" className="header-contact hidden rounded-full px-4 py-3 text-xs md:inline-flex md:items-center md:gap-4">
-        Parlons de votre projet <span aria-hidden>↗</span>
+        Parlons de votre projet
       </a>
 
       <button
@@ -84,7 +84,7 @@ export function Header() {
       {open ? (
         <nav
           id="mobile-menu"
-          className="fixed inset-0 z-[99] flex flex-col gap-2 overflow-auto bg-[#eaf0f4] px-7 pt-32 pb-10 text-navy md:hidden"
+          className="fixed inset-0 z-[99] flex flex-col gap-2 overflow-auto bg-[#f4f0ea] px-7 pt-32 pb-10 text-navy md:hidden"
           aria-label="Navigation mobile"
         >
           {nav.map((item) => (
@@ -98,7 +98,7 @@ export function Header() {
             </a>
           ))}
           <a href="#contact" onClick={() => setOpen(false)} className="border-b border-line py-4 font-display text-3xl">
-            Parlons de votre projet ↗
+            Parlons de votre projet
           </a>
           <a href={company.phoneHref} className="mt-4 text-base">
             {company.phone}

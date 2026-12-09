@@ -20,7 +20,7 @@ export function HomeContact() {
           les prix et les disponibilités, et nous organisons la visite.
         </p>
         <a href={company.phoneHref} className="mt-8 flex items-center gap-6 text-2xl tracking-tight">
-          {company.phone} <span className="text-xl">↗</span>
+          {company.phone}
         </a>
         <a href={`mailto:${company.email}`} className="mt-2 block text-sm">
           {company.email}
@@ -33,10 +33,10 @@ export function HomeContact() {
           Plans, surfaces pièce par pièce et prestations : tout est dans le catalogue de {residence.shortName}.
         </p>
         <LinkButton href={`/residences/${residence.slug}#contact`} className="w-full">
-          Découvrir {residence.shortName} <span aria-hidden>↗</span>
+          Découvrir {residence.shortName}
         </LinkButton>
         <LinkButton href={residence.catalogPdf} download variant="light" className="w-full">
-          Télécharger le catalogue <span aria-hidden>↙</span>
+          Télécharger le catalogue
         </LinkButton>
       </Reveal>
     </section>

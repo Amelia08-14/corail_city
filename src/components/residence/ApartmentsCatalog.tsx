@@ -52,12 +52,12 @@ export function ApartmentsCatalog({
       <div className="mb-12 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <Reveal>
           <p className="mb-6 flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-muted">
-            <span className="gold-rule" /> 02 / LES TYPOLOGIES
+            <span className="gold-rule" /> LES TYPOLOGIES
           </p>
           <h2 className="text-[clamp(2.5rem,4.5vw,4rem)] leading-[1.1] tracking-tighter">
-            Votre espace.
+            Quatorze plans,
             <br />
-            <em className="font-display">Vos possibles.</em>
+            <em className="font-display">du F3 au duplex.</em>
           </h2>
         </Reveal>
         <Reveal className="max-w-[400px]">
@@ -66,7 +66,7 @@ export function ApartmentsCatalog({
             3D, son plan 2D coté et la surface de chaque pièce.
           </p>
           <TextLink href={`/residences/${residence.slug}/catalogue`} className="text-xs">
-            Feuilleter le catalogue complet <span aria-hidden>↗</span>
+            Feuilleter le catalogue complet
           </TextLink>
         </Reveal>
       </div>
@@ -112,7 +112,7 @@ export function ApartmentsCatalog({
                 type="button"
                 onClick={() => onSelectApartment(apartment.ref)}
                 aria-label={`Explorer l'appartement ${apartment.ref}, ${apartment.typology}, ${formatArea(apartment.area)} mètres carrés`}
-                className="group block w-full overflow-hidden rounded-2xl border border-line bg-white text-left transition hover:-translate-y-1 hover:border-navy/30 hover:shadow-[0_18px_44px_rgba(9,56,110,0.14)]"
+                className="group block w-full overflow-hidden rounded-2xl border border-line bg-white text-left transition hover:-translate-y-1 hover:border-navy/30 hover:shadow-[0_18px_44px_rgba(28,38,49,0.14)]"
               >
                 <span className="relative block h-[230px] bg-[radial-gradient(circle_at_50%_40%,#ffffff,#e4edf6_78%)]">
                   <Image
