@@ -20,12 +20,14 @@ export function ZoomImage({
   src,
   alt,
   className = "",
+  style,
   contain = true,
   children,
 }: {
   src: string;
   alt: string;
   className?: string;
+  style?: React.CSSProperties;
   contain?: boolean;
   /** Calque rendu par-dessus l'image (zones cliquables…), zoomé avec elle. */
   children?: React.ReactNode;
@@ -140,7 +142,7 @@ export function ZoomImage({
     <div
       ref={frameRef}
       className={`group/zoom relative select-none overflow-hidden ${fullscreen ? "bg-white" : ""} ${className}`}
-      style={{ touchAction: view.scale > 1 ? "none" : "pan-y" }}
+      style={{ ...(fullscreen ? undefined : style), touchAction: view.scale > 1 ? "none" : "pan-y" }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

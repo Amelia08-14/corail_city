@@ -9,7 +9,7 @@ import { ZoomImage } from "./ZoomImage";
 
 type Unit = { id: string; label: string; typeRef: string; note?: string; spot?: FloorSpot };
 
-const PLAN_ASPECT = { "2d": "aspect-[2348/1302]", "3d": "aspect-[2051/1131]" } as const;
+const PLAN_3D_ASPECT = "2051 / 1131";
 
 function unitsOf(group: FloorGroup): Unit[] {
   if (group.plan) return group.plan.spots.map((spot) => ({ id: spot.id, label: spot.label, typeRef: spot.typeRef, note: spot.note, spot }));
@@ -61,6 +61,7 @@ export function FloorExplorer({
   }
 
   const plan = selected.plan;
+  const view: "2d" | "3d" = plan?.image3d ? mode : "2d";
 
   return (
     <section className="wrap section" id="etages">
@@ -117,7 +118,7 @@ export function FloorExplorer({
               <h3 className="mt-2 text-3xl tracking-tight text-ink">{selected.label}</h3>
               <p className="mt-1 max-w-md text-sm text-muted">{selected.caption}</p>
             </div>
-            {plan ? (
+            {plan?.image3d ? (
               <div className="flex items-center gap-1 rounded-full bg-white p-1 ring-1 ring-line" role="group" aria-label="Type de plan d'étage">
                 {(["2d", "3d"] as const).map((item) => (
                   <button
@@ -136,12 +137,13 @@ export function FloorExplorer({
 
           {plan ? (
             <ZoomImage
-              key={`${selected.key}-${mode}`}
-              src={mode === "2d" ? plan.image2d : plan.image3d}
-              alt={mode === "2d" ? `Plan 2D de l'étage courant de la Résidence ${residence.shortName}` : `Vue 3D de l'étage courant de la Résidence ${residence.shortName}`}
-              className={`${PLAN_ASPECT[mode]} w-full rounded-xl bg-white ring-1 ring-line`}
+              key={`${selected.key}-${view}`}
+              src={view === "2d" || !plan.image3d ? plan.image2d : plan.image3d}
+              alt={`${view === "2d" ? "Plan 2D" : "Vue 3D"} du niveau « ${selected.label} » de la Résidence ${residence.shortName}`}
+              className="w-full rounded-xl bg-white ring-1 ring-line"
+              style={{ aspectRatio: view === "2d" ? `${plan.width} / ${plan.height}` : PLAN_3D_ASPECT }}
             >
-              {mode === "2d" ? (
+              {view === "2d" ? (
                 <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" role="group" aria-label="Logements de l'étage">
                   {plan.spots.map((spot) => {
                     const active = spot.id === unit.id;
@@ -174,7 +176,7 @@ export function FloorExplorer({
                   })}
                 </svg>
               ) : null}
-              {mode === "2d"
+              {view === "2d"
                 ? plan.spots.map((spot) => {
                     const [cx, cy] = spot.labelAt;
                     const active = spot.id === unit.id;
@@ -193,6 +195,7 @@ export function FloorExplorer({
                   })
                 : plan.spots.map((spot) => {
                     const active = spot.id === unit.id;
+                    if (!spot.pin3d) return null;
                     return (
                       <button
                         key={spot.id}
@@ -221,7 +224,7 @@ export function FloorExplorer({
 
           <p className="mt-3 text-xs text-muted">
             {plan
-              ? mode === "2d"
+              ? view === "2d"
                 ? "Cliquez sur un logement du plan. Zoomez (+, double-clic) pour lire les cotes."
                 : "Cliquez sur une pastille pour ouvrir le logement correspondant."
               : "Plan du niveau : le logement sélectionné est surligné en bleu."}
