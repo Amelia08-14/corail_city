@@ -80,7 +80,7 @@ export function ContactSection({
   return (
     <section className="wrap section grid grid-cols-1 gap-16 lg:grid-cols-2" id="contact">
       <div>
-        <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">05 / RENCONTRONS-NOUS</p>
+        <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">NOUS CONTACTER</p>
         <h2 className="mb-7 text-[clamp(2.5rem,4.5vw,3.8rem)] leading-[1.1] tracking-tighter">
           Et si tout
           <br />

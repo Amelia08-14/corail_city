@@ -761,14 +761,14 @@ export const residences: Residence[] = [
       mainPhoto: {
         src: "/images/el-bahdja/interior-kitchen.jpg",
         alt: "Cuisine contemporaine avec îlot central",
-        label: "01 / LES INTÉRIEURS",
+        label: "LES INTÉRIEURS",
         caption: "Cuisine livrée équipée : four, plaque, hotte et micro-ondes.",
         galleryIndex: 1,
       },
       sidePhoto: {
         src: "/images/el-bahdja/lobby-entrance.jpg",
         alt: "Entrée et hall de la résidence El Bahdja",
-        label: "02 / LES ESPACES COMMUNS",
+        label: "LES ESPACES COMMUNS",
         caption: "Hall en marbre avec comptoir de réception.",
         galleryIndex: 10,
       },
