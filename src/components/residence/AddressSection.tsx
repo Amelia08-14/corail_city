@@ -34,7 +34,7 @@ export function AddressSection({ residence }: { residence: Residence }) {
       </div>
 
       <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-line lg:grid-cols-[360px_1fr]">
-        <div className="bg-[#f1f5f7] p-8 md:p-10">
+        <div className="bg-[#f7f5f1] p-8 md:p-10">
           <span className="mb-6 block text-[0.55rem] tracking-[0.15em] text-muted">{residence.address.coordinate}</span>
           <h3 className="text-4xl tracking-tighter">
             {residence.neighborhood.split(" ")[0]}
@@ -50,13 +50,13 @@ export function AddressSection({ residence }: { residence: Residence }) {
             ))}
           </div>
           <TextLink href={mapLink} target="_blank" rel="noopener noreferrer" className="text-sm">
-            Explorer le quartier <span aria-hidden>↗</span>
+            Explorer le quartier
           </TextLink>
           <p className="mt-6 max-w-[310px] text-xs text-muted">{residence.address.note}</p>
         </div>
 
-        <div className="relative min-h-[400px] bg-[#e2e8ec] md:min-h-[510px]">
-          <div className="absolute left-4 top-4 z-[1] flex overflow-hidden rounded-lg bg-white p-1 shadow-[0_5px_25px_#06244720]">
+        <div className="relative min-h-[400px] bg-[#ece8e2] md:min-h-[510px]">
+          <div className="absolute left-4 top-4 z-[1] flex overflow-hidden rounded-lg bg-white p-1 shadow-[0_5px_25px_#1e262f20]">
             <button
               type="button"
               onClick={() => setMapType("m")}

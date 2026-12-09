@@ -8,11 +8,11 @@ export function ResidencesShowcase() {
   return (
     <section className="wrap section" id="residences">
       <Reveal className="mb-14">
-        <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">01 / NOS RÉSIDENCES</p>
+        <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">NOS RÉSIDENCES</p>
         <h2 className="text-[clamp(2.5rem,4.5vw,4rem)] leading-[1.1] tracking-tighter">
-          Chaque résidence,
+          Une première résidence,
           <br />
-          <em className="font-display">une signature Corail City.</em>
+          <em className="font-display">d&apos;autres en préparation.</em>
         </h2>
       </Reveal>
 
@@ -31,7 +31,7 @@ export function ResidencesShowcase() {
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover object-[50%_16%] transition duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#02172ac9] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#11161bc9] via-transparent to-transparent" />
                 <span className="absolute left-6 top-6 text-xs tracking-[0.15em] text-white">
                   {String(index + 1).padStart(2, "0")} · {residence.city.toUpperCase()}
                 </span>
@@ -56,14 +56,7 @@ export function ResidencesShowcase() {
         <Reveal>
           <div className="block overflow-hidden rounded-2xl bg-mist">
             <div className="relative h-[360px] overflow-hidden">
-              <Image
-                src="/images/brand/prochainement-teaser.jpg"
-                alt="Esquisse architecturale conceptuelle d'une prochaine résidence Corail City"
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover grayscale-[0.25]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/15 to-transparent" />
+              <div className="absolute inset-0 bg-navy" />
               <span className="absolute left-6 top-6 flex items-center gap-2 text-xs tracking-[0.15em] text-white">
                 <span className="gold-rule" /> PROCHAINEMENT
               </span>
@@ -73,8 +66,7 @@ export function ResidencesShowcase() {
               </div>
             </div>
             <div className="flex items-center justify-between gap-4 p-6">
-              <p className="text-sm text-muted">De nouvelles résidences Corail City rejoindront bientôt le catalogue.</p>
-              <span className="flex-shrink-0 text-[0.65rem] uppercase tracking-[0.1em] text-muted/70">Esquisse conceptuelle</span>
+              <p className="text-sm text-muted">Nos prochains projets seront annoncés ici et sur Instagram.</p>
             </div>
           </div>
         </Reveal>
@@ -82,7 +74,7 @@ export function ResidencesShowcase() {
 
       <div className="mt-10">
         <TextLink href={`/residences/${residences[0].slug}`}>
-          Explorer {residences[0].shortName} <span aria-hidden>↗</span>
+          Explorer {residences[0].shortName}
         </TextLink>
       </div>
     </section>

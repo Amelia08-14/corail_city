@@ -9,7 +9,7 @@ import { ZoomImage } from "./ZoomImage";
 
 type Unit = { id: string; label: string; typeRef: string; note?: string; spot?: FloorSpot };
 
-const PLAN_ASPECT = { "2d": "aspect-[2348/1302]", "3d": "aspect-[2051/1131]" } as const;
+const PLAN_3D_ASPECT = "2051 / 1131";
 
 function unitsOf(group: FloorGroup): Unit[] {
   if (group.plan) return group.plan.spots.map((spot) => ({ id: spot.id, label: spot.label, typeRef: spot.typeRef, note: spot.note, spot }));
@@ -61,6 +61,7 @@ export function FloorExplorer({
   }
 
   const plan = selected.plan;
+  const view: "2d" | "3d" = plan?.image3d ? mode : "2d";
 
   return (
     <section className="wrap section" id="etages">
@@ -70,9 +71,9 @@ export function FloorExplorer({
             <span className="gold-rule" /> LE PROJET, NIVEAU PAR NIVEAU
           </p>
           <h2 className="text-[clamp(2.3rem,4vw,3.6rem)] leading-[1.1] tracking-tighter">
-            Choisissez votre étage.
+            Étage par étage,
             <br />
-            <em className="font-display">Entrez dans l&apos;appartement.</em>
+            <em className="font-display">logement par logement.</em>
           </h2>
         </div>
         <p className="max-w-[400px] text-sm leading-loose text-muted">
@@ -89,7 +90,6 @@ export function FloorExplorer({
             fill
             sizes="300px"
             className="object-contain"
-            priority
           />
           {markers.map(({ group, centerPercent }) => (
             <button
@@ -117,7 +117,7 @@ export function FloorExplorer({
               <h3 className="mt-2 text-3xl tracking-tight text-ink">{selected.label}</h3>
               <p className="mt-1 max-w-md text-sm text-muted">{selected.caption}</p>
             </div>
-            {plan ? (
+            {plan?.image3d ? (
               <div className="flex items-center gap-1 rounded-full bg-white p-1 ring-1 ring-line" role="group" aria-label="Type de plan d'étage">
                 {(["2d", "3d"] as const).map((item) => (
                   <button
@@ -136,12 +136,13 @@ export function FloorExplorer({
 
           {plan ? (
             <ZoomImage
-              key={`${selected.key}-${mode}`}
-              src={mode === "2d" ? plan.image2d : plan.image3d}
-              alt={mode === "2d" ? `Plan 2D de l'étage courant de la Résidence ${residence.shortName}` : `Vue 3D de l'étage courant de la Résidence ${residence.shortName}`}
-              className={`${PLAN_ASPECT[mode]} w-full rounded-xl bg-white ring-1 ring-line`}
+              key={`${selected.key}-${view}`}
+              src={view === "2d" || !plan.image3d ? plan.image2d : plan.image3d}
+              alt={`${view === "2d" ? "Plan 2D" : "Vue 3D"} du niveau « ${selected.label} » de la Résidence ${residence.shortName}`}
+              className="w-full rounded-xl bg-white ring-1 ring-line"
+              style={{ aspectRatio: view === "2d" ? `${plan.width} / ${plan.height}` : PLAN_3D_ASPECT }}
             >
-              {mode === "2d" ? (
+              {view === "2d" ? (
                 <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" role="group" aria-label="Logements de l'étage">
                   {plan.spots.map((spot) => {
                     const active = spot.id === unit.id;
@@ -165,8 +166,8 @@ export function FloorExplorer({
                         onMouseEnter={() => setHovered(spot.id)}
                         onMouseLeave={() => setHovered(null)}
                         className="cursor-pointer outline-none transition-[fill,stroke] duration-200"
-                        fill={active ? "rgba(51,203,255,0.38)" : hover ? "rgba(9,56,110,0.22)" : "rgba(9,56,110,0.05)"}
-                        stroke={active ? "#09386e" : hover ? "#0f4c8c" : "rgba(9,56,110,0.45)"}
+                        fill={active ? "rgba(195,164,107,0.38)" : hover ? "rgba(28,38,49,0.22)" : "rgba(28,38,49,0.05)"}
+                        stroke={active ? "#2e3b49" : hover ? "#554e46" : "rgba(28,38,49,0.45)"}
                         strokeWidth={active ? 3 : 1.5}
                         strokeLinejoin="round"
                       />
@@ -174,7 +175,7 @@ export function FloorExplorer({
                   })}
                 </svg>
               ) : null}
-              {mode === "2d"
+              {view === "2d"
                 ? plan.spots.map((spot) => {
                     const [cx, cy] = spot.labelAt;
                     const active = spot.id === unit.id;
@@ -183,7 +184,7 @@ export function FloorExplorer({
                         key={spot.id}
                         aria-hidden
                         style={{ left: `${cx}%`, top: `${cy}%` }}
-                        className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-1 text-[0.7rem] font-bold tracking-[0.04em] shadow-[0_3px_10px_rgba(9,56,110,0.25)] sm:text-sm ${
+                        className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-1 text-[0.7rem] font-bold tracking-[0.04em] shadow-[0_3px_10px_rgba(28,38,49,0.25)] sm:text-sm ${
                           active ? "bg-navy text-white" : "bg-white text-navy"
                         }`}
                       >
@@ -193,6 +194,7 @@ export function FloorExplorer({
                   })
                 : plan.spots.map((spot) => {
                     const active = spot.id === unit.id;
+                    if (!spot.pin3d) return null;
                     return (
                       <button
                         key={spot.id}
@@ -201,7 +203,7 @@ export function FloorExplorer({
                         aria-pressed={active}
                         aria-label={`Logement ${spot.label}`}
                         style={{ left: `${spot.pin3d[0]}%`, top: `${spot.pin3d[1]}%` }}
-                        className={`absolute grid h-9 min-w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full px-2 text-[0.7rem] font-bold shadow-[0_4px_14px_rgba(9,56,110,0.35)] ring-2 transition sm:h-11 sm:min-w-11 sm:text-sm ${
+                        className={`absolute grid h-9 min-w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full px-2 text-[0.7rem] font-bold shadow-[0_4px_14px_rgba(28,38,49,0.35)] ring-2 transition sm:h-11 sm:min-w-11 sm:text-sm ${
                           active ? "bg-navy text-white ring-cyan" : "bg-gold text-navy ring-white hover:scale-110"
                         }`}
                       >
@@ -221,7 +223,7 @@ export function FloorExplorer({
 
           <p className="mt-3 text-xs text-muted">
             {plan
-              ? mode === "2d"
+              ? view === "2d"
                 ? "Cliquez sur un logement du plan. Zoomez (+, double-clic) pour lire les cotes."
                 : "Cliquez sur une pastille pour ouvrir le logement correspondant."
               : "Plan du niveau : le logement sélectionné est surligné en bleu."}
@@ -241,7 +243,7 @@ export function FloorExplorer({
                   onMouseEnter={() => setHovered(item.id)}
                   onMouseLeave={() => setHovered(null)}
                   className={`flex items-center justify-between rounded-lg px-4 py-3 text-left transition ${
-                    active ? "bg-navy text-white shadow-[0_8px_20px_rgba(9,56,110,0.25)]" : "bg-white hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(9,56,110,0.12)]"
+                    active ? "bg-navy text-white shadow-[0_8px_20px_rgba(28,38,49,0.25)]" : "bg-white hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(28,38,49,0.12)]"
                   }`}
                 >
                   <span>

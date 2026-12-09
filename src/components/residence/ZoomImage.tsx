@@ -10,7 +10,7 @@ const MAX_SCALE = 6;
 const RESET: View = { scale: 1, x: 0, y: 0 };
 
 const toolButton =
-  "grid h-9 w-9 place-items-center rounded-full bg-white/95 text-base text-navy shadow-[0_2px_10px_rgba(9,56,110,0.18)] transition hover:bg-navy hover:text-white disabled:opacity-40";
+  "grid h-9 w-9 place-items-center rounded-full bg-white/95 text-base text-navy shadow-[0_2px_10px_rgba(28,38,49,0.18)] transition hover:bg-navy hover:text-white disabled:opacity-40";
 
 /**
  * Image de plan que l'on peut zoomer (molette, pincement, boutons, double-clic),
@@ -20,12 +20,14 @@ export function ZoomImage({
   src,
   alt,
   className = "",
+  style,
   contain = true,
   children,
 }: {
   src: string;
   alt: string;
   className?: string;
+  style?: React.CSSProperties;
   contain?: boolean;
   /** Calque rendu par-dessus l'image (zones cliquables…), zoomé avec elle. */
   children?: React.ReactNode;
@@ -140,7 +142,7 @@ export function ZoomImage({
     <div
       ref={frameRef}
       className={`group/zoom relative select-none overflow-hidden ${fullscreen ? "bg-white" : ""} ${className}`}
-      style={{ touchAction: view.scale > 1 ? "none" : "pan-y" }}
+      style={{ ...(fullscreen ? undefined : style), touchAction: view.scale > 1 ? "none" : "pan-y" }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

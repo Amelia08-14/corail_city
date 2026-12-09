@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #09386e;
-  --color-navy-light: #0f4c8c;
-  --color-ink: #173b54;
-  --color-muted: #74828c;
-  --color-ice: #d5e2f2;
-  --color-mist: #f1f4f5;
-  --color-line: #dfe5e9;
-  --color-cyan: #33cbff;
-  --color-gold: #cbb27a;
-  --color-gold-dark: #a98f57;
-  --color-paper: #fbfcfc;
-  --color-midnight: #072b48;
+  --color-navy: #1e262f;
+  --color-navy-light: #2f3c49;
+  --color-ink: #202932;
+  --color-muted: #756d63;
+  --color-ice: #eadfcd;
+  --color-mist: #f2ece3;
+  --color-line: #e4dacb;
+  --color-cyan: #c3a46b;
+  --color-gold: #b8965c;
+  --color-gold-dark: #94763f;
+  --color-paper: #faf7f1;
+  --color-midnight: #161c22;
 
   --font-sans: var(--font-manrope), Arial, sans-serif;
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
@@ -72,14 +72,14 @@
   a:focus-visible,
   button:focus-visible,
   summary:focus-visible {
-    outline: 2px solid #0094c6;
+    outline: 2px solid #94763f;
     outline-offset: 6px;
   }
 
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #0094c6;
+    outline: 2px solid #94763f;
     outline-offset: 3px;
   }
 
@@ -114,6 +114,15 @@
 
 .font-display {
   font-family: var(--font-serif);
+}
+
+/* Titres de section : la fin du titre reste dans la même police, sans italique décorative.
+   L'italique serif est réservée au hero et à la citation du président. */
+h2 em,
+h2 em.font-display,
+h2 em .italic {
+  font-family: inherit;
+  font-style: normal;
 }
 
 /* ---------- Layout primitives ---------- */
@@ -172,9 +181,10 @@
 .reveal {
   transition: opacity 1s cubic-bezier(0.2, 0.65, 0.3, 1), transform 1s cubic-bezier(0.2, 0.65, 0.3, 1);
 }
+/* Plus d'apparition au scroll sur les sections : le contenu est visible tout de suite. */
 .reveal.will-reveal {
-  opacity: 0;
-  transform: translateY(30px);
+  opacity: 1;
+  transform: none;
 }
 .reveal.is-visible {
   opacity: 1;
@@ -183,7 +193,7 @@
 
 .manifesto-line {
   display: block;
-  color: #b9c4ca;
+  color: #cec4b5;
   transition: color 0.7s;
 }
 .manifesto-line.is-read {
@@ -208,9 +218,9 @@ html.is-scrolled .site-header {
   top: 14px;
   background: #ffffffed;
   backdrop-filter: blur(16px);
-  box-shadow: 0 5px 40px #123a5012;
+  box-shadow: 0 5px 40px #26313c12;
   color: var(--color-navy);
-  border-color: #dce5eb99;
+  border-color: #ebe5dc99;
 }
 .site-header .brand img {
   filter: brightness(0) invert(1);
@@ -272,15 +282,15 @@ html.is-scrolled .site-header .header-contact {
   max-height: 980px;
   color: #fff;
   isolation: isolate;
-  background: #04121f;
+  background: #0e1115;
 }
 .im-hero-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(70% 90% at 12% 30%, #0b3a6f55 0%, transparent 65%),
-    linear-gradient(120deg, #04121f 0%, #061c33 55%, #04121f 100%);
+    radial-gradient(70% 90% at 12% 30%, #303d4a55 0%, transparent 65%),
+    linear-gradient(120deg, #0e1115 0%, #161c23 55%, #0e1115 100%);
 }
 .im-hero-media {
   position: absolute;
@@ -357,8 +367,8 @@ html.is-scrolled .site-header .header-contact {
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(90deg, #04121f 0%, #04121fe0 24%, #04121f55 46%, transparent 62%),
-    linear-gradient(180deg, #04121f66 0%, transparent 18%, transparent 62%, #04121fcc 100%);
+    linear-gradient(90deg, #0e1115 0%, #0e1115e0 24%, #0e111555 46%, transparent 62%),
+    linear-gradient(180deg, #0e111566 0%, transparent 18%, transparent 62%, #0e1115cc 100%);
 }
 .im-hero-copy {
   position: relative;
@@ -392,7 +402,7 @@ html.is-scrolled .site-header .header-contact {
   background: #ffffff1f;
   border: 1px solid #ffffff38;
   backdrop-filter: blur(18px);
-  box-shadow: 0 18px 50px #00101f66;
+  box-shadow: 0 18px 50px #0c0f1366;
   animation: im-card-in 1s cubic-bezier(0.2, 0.65, 0.3, 1) var(--d, 0s) both;
 }
 .im-thumb {
@@ -604,7 +614,7 @@ html.is-scrolled .site-header .header-contact {
     mask-composite: add;
   }
   .im-hero-shade {
-    background: linear-gradient(180deg, #04121f55 0%, transparent 25%, #04121fcc 62%, #04121f 82%);
+    background: linear-gradient(180deg, #0e111555 0%, transparent 25%, #0e1115cc 62%, #0e1115 82%);
   }
   .im-hero-copy {
     width: 100%;
@@ -661,7 +671,7 @@ html.is-scrolled .site-header .header-contact {
   min-height: 480px;
   overflow: hidden;
   border-radius: 16px;
-  background: #fbfcfc;
+  background: #fcfcfb;
   clip-path: inset(0 calc(8% * (1 - var(--section-progress, 0))) round calc(30px * (1 - var(--section-progress, 0))));
 }
 .living-feature img {
@@ -675,7 +685,7 @@ html.is-scrolled .site-header .header-contact {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #001d3560, transparent 70%), linear-gradient(0deg, #051b35a8, transparent 70%);
+  background: linear-gradient(90deg, #151a2060, transparent 70%), linear-gradient(0deg, #171d23a8, transparent 70%);
   pointer-events: none;
 }
 .round-button {
@@ -708,7 +718,7 @@ html.is-scrolled .site-header .header-contact {
 .smart-render {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   filter: brightness(var(--model-brightness, 1)) saturate(var(--model-saturation, 1));
   transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: filter 0.8s ease, transform 0.6s cubic-bezier(0.2, 0.65, 0.3, 1);
@@ -730,7 +740,7 @@ html.is-scrolled .site-header .header-contact {
 .smart-model[data-mode="away"] .smart-overlay {
   opacity: 0.6;
   mix-blend-mode: multiply;
-  background: linear-gradient(200deg, #1e2d4a, #0a0f1a 80%);
+  background: linear-gradient(200deg, #29343f, #0e1216 80%);
 }
 
 .smart-glow-dot {
@@ -767,7 +777,7 @@ html.is-scrolled .site-header .header-contact {
   gap: 7px;
   background: #ffffffeb;
   border: 1px solid #fff;
-  box-shadow: 0 5px 25px #18364c0d;
+  box-shadow: 0 5px 25px #27323d0d;
   border-radius: 28px;
   padding: 6px 13px 6px 6px;
   backdrop-filter: blur(12px);
@@ -783,7 +793,7 @@ html.is-scrolled .site-header .header-contact {
   width: 100%;
   overflow: hidden;
   border-radius: 12px;
-  background: #dce4e9;
+  background: #e9e4dc;
   display: block;
   text-align: left;
 }
@@ -800,7 +810,7 @@ html.is-scrolled .site-header .header-contact {
   content: "";
   position: absolute;
   inset: 50% 0 0;
-  background: linear-gradient(transparent, #02172ac4);
+  background: linear-gradient(transparent, #11161bc4);
   pointer-events: none;
 }
 
@@ -852,10 +862,10 @@ dialog {
   max-width: calc(100vw - 32px);
   overflow: auto;
   border-radius: 16px;
-  box-shadow: 0 20px 80px #001c3b40;
+  box-shadow: 0 20px 80px #171d2440;
 }
 dialog::backdrop {
-  background: #001b37bb;
+  background: #151b22bb;
   backdrop-filter: blur(5px);
 }
 .dialog-close {
@@ -880,7 +890,7 @@ dialog::backdrop {
   bottom: 24px;
   z-index: 65;
   border-radius: 30px;
-  box-shadow: 0 4px 20px #00284c18;
+  box-shadow: 0 4px 20px #1e262e18;
   border: 1px solid #ffffff40;
 }
 .chat-panel {
@@ -891,7 +901,7 @@ dialog::backdrop {
   z-index: 70;
   background: #fff;
   border-radius: 16px;
-  box-shadow: 0 12px 60px #0b284233;
+  box-shadow: 0 12px 60px #1e262f33;
   border: 1px solid var(--color-line);
   max-height: calc(100dvh - 140px);
   overflow: auto;

@@ -9,7 +9,7 @@ type TabKey = "3d" | "2d" | "locator";
 
 const pill = (active: boolean) =>
   `rounded-full px-4 py-2.5 text-xs font-semibold tracking-[0.04em] transition ${
-    active ? "bg-navy text-white shadow-[0_6px_18px_rgba(9,56,110,0.25)]" : "bg-white text-navy ring-1 ring-line hover:ring-navy/40"
+    active ? "bg-navy text-white shadow-[0_6px_18px_rgba(28,38,49,0.25)]" : "bg-white text-navy ring-1 ring-line hover:ring-navy/40"
   }`;
 
 /**
@@ -197,10 +197,10 @@ export function ApartmentViewer({
           onClick={() => onInquire(apartment.ref)}
           className="mt-5 w-full rounded-lg bg-navy px-5 py-4 text-sm text-white transition hover:bg-navy-light"
         >
-          Recevoir les informations sur {apartment.ref} <span aria-hidden>↗</span>
+          Recevoir les informations sur {apartment.ref}
         </button>
         <a href={`/residences/${residence.slug}/catalogue`} className="mt-3 inline-block text-sm underline underline-offset-4">
-          Voir la fiche {apartment.ref} dans le catalogue (page {apartment.ficheNumber}) ↗
+          Voir la fiche {apartment.ref} dans le catalogue (page {apartment.ficheNumber})
         </a>
       </div>
     </div>

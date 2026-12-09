@@ -156,12 +156,17 @@ export type FloorSpot = {
   polygon: [number, number][];
   /** Position de l'étiquette sur le plan 2D (% de l'image), dans une pièce de vie du logement. */
   labelAt: [number, number];
-  pin3d: [number, number];
+  /** Pastille sur la vue 3D, quand le niveau en a une. */
+  pin3d?: [number, number];
 };
 
 export type FloorPlan = {
   image2d: string;
-  image3d: string;
+  /** Vue 3D de l'étage, seulement pour l'étage courant. */
+  image3d?: string;
+  /** Dimensions de l'image 2D, pour garder les zones cliquables alignées. */
+  width: number;
+  height: number;
   spots: FloorSpot[];
 };
 
@@ -234,6 +239,8 @@ function withPlans(seeds: ApartmentSeed[]): Apartment[] {
  */
 const courantFloorPlan: FloorPlan = {
   image2d: planImage("etage-courant-2d"),
+  width: 2348,
+  height: 1302,
   image3d: planImage("etage-courant-3d"),
   spots: [
     {
@@ -290,6 +297,120 @@ const courantFloorPlan: FloorPlan = {
   ],
 };
 
+/**
+ * Plans des autres niveaux : reconstitués à partir des « repères » du catalogue (une page par logement,
+ * logement surligné en bleu). Les repères d'un même niveau sont recalés entre eux, le surlignage est
+ * retiré pour obtenir un plan propre, et le contour bleu de chaque repère donne la zone cliquable.
+ */
+const entresolFloorPlan: FloorPlan = {
+  image2d: planImage("entresol-2d"),
+  width: 1152,
+  height: 524,
+  spots: [
+    {
+      id: "B1",
+      label: "B1",
+      typeRef: "B1",
+      polygon: [[58.2, 49.0], [57.9, 84.5], [56.0, 84.7], [56.0, 96.8], [72.0, 96.8], [72.0, 82.6], [77.3, 82.3], [77.3, 49.0]],
+      labelAt: [66.8, 71.9],
+    },
+    {
+      id: "B2",
+      label: "B2",
+      typeRef: "B2",
+      polygon: [[57.2, 5.5], [57.2, 22.9], [58.2, 23.3], [58.2, 35.3], [68.1, 35.3], [68.2, 44.7], [82.2, 44.3], [82.1, 5.5]],
+      labelAt: [70.7, 23.2],
+    },
+  ],
+};
+
+const rdcFloorPlan: FloorPlan = {
+  image2d: planImage("rdc-2d"),
+  width: 1245,
+  height: 777,
+  spots: [
+    {
+      id: "B3",
+      label: "B3",
+      typeRef: "B3",
+      polygon: [[42.5, 60.1], [42.7, 86.5], [81.7, 86.4], [81.4, 59.6], [64.5, 59.6], [64.1, 56.8], [58.7, 56.6], [58.3, 59.6]],
+      labelAt: [62.1, 72.8],
+    },
+    {
+      id: "B4",
+      label: "B4",
+      typeRef: "B4",
+      polygon: [[48.2, 3.2], [48.3, 36.2], [56.9, 36.2], [57.1, 47.1], [70.3, 47.1], [70.4, 29.0], [93.7, 28.7], [93.6, 2.8]],
+      labelAt: [69.0, 20.2],
+    },
+  ],
+};
+
+const premierFloorPlan: FloorPlan = {
+  image2d: planImage("premier-etage-2d"),
+  width: 1242,
+  height: 686,
+  spots: [
+    {
+      id: "B5",
+      label: "B5",
+      typeRef: "B5",
+      polygon: [[45.0, 65.2], [45.1, 80.9], [47.7, 81.2], [47.7, 94.0], [76.8, 93.9], [76.6, 65.0], [61.2, 65.0], [60.9, 61.5], [53.9, 61.5], [53.6, 65.0]],
+      labelAt: [61.3, 78.8],
+    },
+    {
+      id: "B6",
+      label: "B6",
+      typeRef: "B6",
+      polygon: [[53.5, 50.4], [53.9, 66.5], [88.5, 66.3], [88.6, 53.5], [86.4, 53.1], [86.4, 43.4], [88.6, 43.0], [88.6, 29.7], [63.8, 29.7], [63.8, 49.9]],
+      labelAt: [73.2, 49.6],
+    },
+    {
+      id: "B7",
+      label: "B7",
+      typeRef: "B7",
+      polygon: [[88.5, 2.3], [59.1, 2.3], [59.0, 19.1], [50.3, 19.4], [50.3, 50.9], [64.3, 51.0], [64.6, 31.3], [88.4, 31.3]],
+      labelAt: [68.5, 23.0],
+    },
+  ],
+};
+
+const duplexFloorPlan: FloorPlan = {
+  image2d: planImage("duplex-2d"),
+  width: 1152,
+  height: 652,
+  spots: [
+    {
+      id: "A26",
+      label: "A26",
+      typeRef: "A26",
+      polygon: [[5.8, 28.5], [5.7, 41.1], [8.3, 41.7], [8.3, 53.1], [5.7, 53.8], [5.7, 66.3], [6.9, 66.6], [7.1, 71.5], [19.4, 71.5], [20.0, 66.7], [26.9, 66.7], [27.1, 60.7], [28.6, 60.4], [28.9, 58.0], [34.2, 57.7], [34.2, 48.3], [33.4, 46.6], [33.6, 37.7], [27.7, 37.0], [27.4, 28.4]],
+      labelAt: [18.6, 48.8],
+    },
+    {
+      id: "A27",
+      label: "A27",
+      typeRef: "A27",
+      polygon: [[37.7, 59.8], [33.7, 59.5], [33.3, 57.1], [28.0, 57.1], [26.4, 59.8], [26.3, 65.2], [19.2, 65.2], [18.8, 69.8], [7.6, 69.8], [7.5, 65.5], [4.5, 65.3], [4.3, 94.9], [37.6, 95.2]],
+      labelAt: [22.3, 79.5],
+    },
+    {
+      id: "B32",
+      label: "B32",
+      typeRef: "B32",
+      polygon: [[53.2, 65.8], [53.1, 81.1], [56.1, 82.2], [56.2, 95.2], [69.1, 95.4], [69.7, 97.4], [89.7, 96.9], [89.4, 95.2], [87.0, 94.9], [86.6, 65.3], [70.7, 65.6], [69.9, 61.5], [62.7, 61.5], [62.3, 65.5]],
+      labelAt: [70.9, 80.3],
+    },
+    {
+      id: "B33",
+      label: "B33",
+      typeRef: "B33",
+      polygon: [[99.9, 28.7], [73.3, 28.5], [73.2, 49.1], [64.1, 49.5], [64.1, 62.1], [64.9, 66.7], [99.9, 66.6], [99.9, 54.1], [97.4, 53.2], [97.2, 42.3], [99.9, 41.9]],
+      labelAt: [83.8, 49.1],
+    },
+  ],
+};
+
 export const residences: Residence[] = [
   {
     slug: "el-bahdja",
@@ -298,12 +419,12 @@ export const residences: Residence[] = [
     neighborhood: "Saïd Hamdine",
     city: "Alger",
     metaDescription:
-      "Découvrez la Résidence El Bahdja à Saïd Hamdine, Alger. Des appartements F3, F4, F5 et duplex avec piscine privée, pensés pour le confort, l'élégance et la sérénité.",
-    heroEyebrow: "L'IMMOBILIER, AUTREMENT.",
-    heroTitle: "Un lieu à part.",
-    heroTitleEmphasis: "Une vie à soi.",
+      "Résidence El Bahdja à Saïd Hamdine, Alger : 14 plans d'appartements, du F3 de 108 m² au duplex avec piscine privée. Plans 2D et 3D, catalogue et visite sur rendez-vous.",
+    heroEyebrow: "RÉSIDENCE EL BAHDJA",
+    heroTitle: "Du F3 au duplex,",
+    heroTitleEmphasis: "à Saïd Hamdine.",
     heroDescription:
-      "De l'espace. De la lumière. Et cette sensation d'être exactement à sa place.",
+      "Deux blocs, onze niveaux et quatorze plans d'appartements. Au dernier étage, des duplex avec terrasse et piscine privée.",
     heroScenes: [
       {
         key: "architecture",
@@ -321,35 +442,27 @@ export const residences: Residence[] = [
         label: "Terrasses",
         note: "Ambiance extérieure · illustration non contractuelle",
       },
-      {
-        key: "entree",
-        src: "/images/el-bahdja/entrance-signage.jpg",
-        focus: "50% 40%",
-        alt: "Entrée de la Résidence El Bahdja : façade en pierre claire et enseigne illuminée",
-        label: "Entrée",
-        note: "Perspective architecturale · non contractuelle",
-      },
     ],
     cardImage: {
       src: "/images/el-bahdja/render-facade.png",
       alt: "Façade de la Résidence El Bahdja : tour R+10 en pierre claire et bois, hall d'entrée vitré au rez-de-chaussée",
     },
     facts: [
-      { label: "L'ESPACE DE VIVRE", value: "108", suffix: "m²", italic: "— 339" },
+      { label: "SURFACES", value: "108", suffix: "m²", italic: "— 339" },
       { label: "14 RÉFÉRENCES", value: "F3 / F4 / F5", suffix: "& duplex" },
-      { label: "AU CŒUR D'ALGER", value: "Saïd Hamdine" },
+      { label: "QUARTIER", value: "Saïd Hamdine" },
     ],
     manifesto: {
-      eyebrow: "01 / UNE NOUVELLE PERSPECTIVE",
-      lines: ["Il y a des endroits", "où l'on habite.", "Et ceux où l'on se sent"],
-      emphasis: "pleinement chez soi.",
+      eyebrow: "LA RÉSIDENCE",
+      lines: ["Nous avons dessiné El Bahdja", "pour les familles", "qui veulent de la place"],
+      emphasis: "sans quitter Alger.",
       paragraph:
-        "À Saïd Hamdine, El Bahdja conjugue architecture contemporaine, intérieurs généreux et confort intelligent. Une résidence imaginée pour donner une autre dimension au quotidien.",
+        "La résidence compte deux blocs, chacun avec son hall et ses ascenseurs. Les appartements vont du F3 de 108 m² aux duplex de près de 340 m², terrasse et piscine comprises. Les cuisines sont livrées équipées et les voitures restent au sous-sol.",
     },
     livingFeature: {
-      eyebrow: "L'ESSENTIEL PREND DE LA PLACE.",
-      title: "Du volume. De la lumière.",
-      titleEmphasis: "De la vie.",
+      eyebrow: "LES SÉJOURS",
+      title: "De 22 à 45 m² de séjour,",
+      titleEmphasis: "avec balcon ou terrasse.",
       image: "/images/el-bahdja/interior-living-view.jpg",
       imageAlt: "Ambiance intérieure : séjour lumineux avec vue dégagée sur le parc",
     },
@@ -676,12 +789,6 @@ export const residences: Residence[] = [
         shownElsewhere: true,
       },
       {
-        src: "/images/el-bahdja/interior-kitchen.jpg",
-        title: "Le cœur de la maison",
-        alt: "Ambiance de cuisine équipée avec un îlot central",
-        shownElsewhere: true,
-      },
-      {
         src: "/images/el-bahdja/interieur-cuisine-repas.jpg",
         title: "Cuisine et coin repas",
         alt: "Cuisine équipée en L avec four, micro-ondes et table de repas en marbre",
@@ -724,18 +831,6 @@ export const residences: Residence[] = [
         slideshowOnly: true,
       },
       {
-        src: "/images/el-bahdja/lobby-entrance.jpg",
-        title: "Une entrée singulière",
-        alt: "Façade et entrée de la Résidence El Bahdja",
-        shownElsewhere: true,
-      },
-      {
-        src: "/images/el-bahdja/entrance-signage.jpg",
-        title: "Une signature Corail City",
-        alt: "Enseigne illuminée de la Résidence El Bahdja à l'entrée, façade en pierre claire",
-        shownElsewhere: true,
-      },
-      {
         src: "/images/el-bahdja/render-facade.png",
         title: "Façade contemporaine",
         alt: "Résidence El Bahdja, façade contemporaine en pierre claire et bois",
@@ -754,43 +849,43 @@ export const residences: Residence[] = [
       },
     ],
     details: {
-      eyebrow: "LE SENS DU DÉTAIL.",
-      title: "Ce qui se voit.",
-      titleEmphasis: "Ce qui se ressent.",
-      intro: "La qualité d'un lieu tient aussi à tout ce qui l'entoure.",
+      eyebrow: "PRESTATIONS",
+      title: "Ce qui est livré",
+      titleEmphasis: "avec l'appartement.",
+      intro: "L'essentiel est ici. Le détail complet, lot par lot, est dans le catalogue.",
       mainPhoto: {
-        src: "/images/el-bahdja/interior-kitchen.jpg",
-        alt: "Cuisine contemporaine avec îlot central",
-        label: "01 / LES INTÉRIEURS",
-        caption: "Des matières. Du caractère.",
+        src: "/images/el-bahdja/interieur-cuisine-repas.jpg",
+        alt: "Cuisine équipée en L avec four, micro-ondes et table de repas",
+        label: "LA CUISINE",
+        caption: "Cuisine livrée équipée : four, plaque, hotte et micro-ondes.",
         galleryIndex: 1,
       },
       sidePhoto: {
-        src: "/images/el-bahdja/lobby-entrance.jpg",
-        alt: "Entrée et hall de la résidence El Bahdja",
-        label: "02 / LES ESPACES COMMUNS",
-        caption: "L'accueil, avec attention.",
+        src: "/images/el-bahdja/render-materiaux.png",
+        alt: "Résidence El Bahdja, détail de façade en pierre claire, bois et bronze",
+        label: "LA FAÇADE",
+        caption: "Pierre claire, bois et bronze.",
         galleryIndex: 10,
       },
       accordion: [
         {
-          title: "Des revêtements haut de gamme",
-          body: "Sol en grès cérame porcelainé pâte blanche, durable et facile d'entretien. Marbre dans le hall d'entrée pour une première impression à la hauteur du projet.",
+          title: "Sols et hall d'entrée",
+          body: "Grès cérame porcelainé pâte blanche dans les appartements : solide et facile à nettoyer. Marbre dans le hall d'entrée.",
         },
         {
-          title: "Une cuisine équipée et meublée",
-          body: "Cuisine livrée meublée et équipée : four, plaque de cuisson, hotte et micro-ondes, avec matériaux nobles et grandes marques européennes.",
+          title: "Cuisine meublée et équipée",
+          body: "La cuisine est livrée meublée, avec four, plaque de cuisson, hotte et micro-ondes.",
         },
         {
-          title: "Des salles de bains signées",
+          title: "Salles d'eau et portes",
           body: "Douches à l'italienne et robinetterie d'importation de grande marque européenne, type Grohe ou équivalent. Porte d'entrée blindée et portes intérieures italiennes.",
         },
         {
-          title: "Une isolation soignée",
+          title: "Isolation et fenêtres",
           body: "Isolation thermique et phonique, menuiseries aluminium à double vitrage et volets roulants électriques en aluminium extrudé.",
         },
         {
-          title: "Des parties communes sécurisées",
+          title: "Parties communes",
           body: "Hall avec comptoir de réception, parking en sous-sol, 4 ascenseurs (2 par bloc, 6 personnes), contrôle d'accès par interphone, digicode et badges, vidéosurveillance et service de dépannage H24.",
         },
       ],
@@ -798,36 +893,36 @@ export const residences: Residence[] = [
         "Prestations selon le catalogue, sous réserve des choix définitifs et des documents contractuels.",
     },
     smartHome: {
-      eyebrow: "03 / L'ART DE VIVRE",
-      title: "Votre intérieur.",
-      titleEmphasis: "À votre rythme.",
+      eyebrow: "DOMOTIQUE",
+      title: "Lumière, volets et clim",
+      titleEmphasis: "se règlent depuis le téléphone.",
       intro: [
-        "Pilotage centralisé du confort et de la sécurité,",
-        "depuis le logement ou le smartphone.",
-        "La technologie se fait oublier.",
+        "Éclairage, volets roulants et scénarios",
+        "se commandent depuis l'appartement ou le smartphone.",
+        "Compatible Alexa.",
       ],
       image: "/images/el-bahdja/interieur-chambre-parentale.jpg",
       imageAlt: "Chambre parentale connectée : téléviseur intégré, éclairage d'ambiance et rangements sur mesure",
       benefits: [
         {
-          title: "Une maison connectée",
+          title: "Commande à distance",
           body: "Scénarios Smart Home, éclairage et volets roulants pilotables depuis le smartphone, compatibilité Alexa.",
         },
         {
-          title: "Un confort intégré",
+          title: "Chauffage et climatisation",
           body: "Climatisation LG multi-cassettes au plafond et chauffage central individuel avec chaudière murale au gaz type Beretta ou équivalent.",
         },
         {
-          title: "Une sécurité automatisée",
+          title: "Coupure gaz et eau",
           body: "Coupure automatique du gaz en cas de détection de fuite et coupure automatique de l'eau en cas de détection d'inondation.",
         },
       ],
     },
     serenity: {
-      eyebrow: "SÉRÉNITÉ & QUALITÉ DE VIE",
-      title: "Une présence humaine.",
-      titleEmphasis: "Des accès maîtrisés.",
-      intro: "Une présence humaine, des accès maîtrisés et des espaces entretenus pour le confort des résidents.",
+      eyebrow: "AU QUOTIDIEN",
+      title: "Gardiens, ménage",
+      titleEmphasis: "et un espace pour l'Aïd.",
+      intro: "Des agents sur place jour et nuit, les parties communes nettoyées chaque jour, et un coin aménagé pour le sacrifice de l'Aïd, pour ne plus avoir à improviser au pied de l'immeuble.",
       items: [
         { title: "Sécurité H24", body: "Des agents de sécurité présents 24 h/24 pour intervenir rapidement en cas d'incident." },
         { title: "Accès strictement contrôlé", body: "Un accès à la résidence réservé aux résidents et aux personnes autorisées." },
@@ -836,11 +931,11 @@ export const residences: Residence[] = [
       ],
     },
     address: {
-      eyebrow: "04 / ALGER, À PORTÉE DE VIE",
-      title: "La ville autour.",
-      titleEmphasis: "Le calme, chez vous.",
+      eyebrow: "OÙ NOUS TROUVER",
+      title: "À Saïd Hamdine,",
+      titleEmphasis: "sur les hauteurs d'Alger.",
       coordinate: "36.7256° N / 3.0278° E",
-      lines: ["Une vie de quartier", "Les services à proximité", "L'accès aux grands axes"],
+      lines: ["L'autoroute à 3 minutes", "Cinq écoles à 10 minutes à pied", "Commerces et services du quartier"],
       lat: 36.7255961,
       lng: 3.0277796,
       placeUrl:
@@ -866,6 +961,7 @@ export const residences: Residence[] = [
         bandHeight: 1,
         accent: "navy",
         units: ["B1", "B2"],
+        plan: entresolFloorPlan,
       },
       {
         key: "rdc",
@@ -875,6 +971,7 @@ export const residences: Residence[] = [
         bandHeight: 1,
         accent: "navy",
         units: ["B3", "B4"],
+        plan: rdcFloorPlan,
       },
       {
         key: "premier",
@@ -884,6 +981,7 @@ export const residences: Residence[] = [
         bandHeight: 1,
         accent: "stone",
         units: ["B5", "B6", "B7"],
+        plan: premierFloorPlan,
       },
       {
         key: "courants",
@@ -903,6 +1001,7 @@ export const residences: Residence[] = [
         bandHeight: 2,
         accent: "gold",
         units: ["A26", "A27", "B32", "B33"],
+        plan: duplexFloorPlan,
       },
     ],
     answers: {
@@ -939,7 +1038,7 @@ export function formatArea(value: number): string {
 
 export const company = {
   name: "SARL Corail City",
-  tagline: "L'excellence au service de votre avenir.",
+  tagline: "Promoteur immobilier, de Tébessa à Alger.",
   phone: "0541 31 31 31",
   phoneHref: "tel:+213541313131",
   secondaryPhone: "+213 37 50 59 80",
@@ -950,10 +1049,9 @@ export const company = {
   address: "Cité de l'Aéroport 85/147, 12000 Tébessa, Algérie",
   president: "Nabil Mouici",
   presidentMessage: [
-    "Chez Corail City, nous sommes convaincus qu'un projet immobilier ne se résume pas à construire des logements. Notre ambition est de créer de véritables lieux de vie, pensés pour offrir durablement confort, sérénité et qualité à ceux qui y vivront.",
-    "Lorsque nous avons imaginé la Résidence El Bahdja, notre ambition était claire : créer bien plus qu'une résidence, créer un véritable cadre de vie.",
-    "Avec la Résidence El Bahdja, nous avons souhaité donner pleinement vie à cette vision. De son architecture à ses équipements, de la qualité de construction aux matériaux et technologies intégrés, chaque détail a été étudié avec la même attention et la même exigence.",
-    "El Bahdja incarne notre engagement pour un immobilier moderne, responsable et tourné vers l'avenir.",
+    "Chez Corail City, nous ne voulons pas seulement livrer des logements. Nous voulons que les familles qui s'y installent s'y sentent bien, et pour longtemps.",
+    "C'est avec cette idée que nous avons conçu la Résidence El Bahdja. L'architecture, les équipements, la construction, les matériaux : chaque choix a été discuté, comparé, puis validé.",
+    "El Bahdja est notre première résidence. Nous voulons qu'elle donne envie de nous faire confiance pour les suivantes.",
   ],
   socials: {
     instagram: { label: "@sarl.corail.city", href: "https://www.instagram.com/sarl.corail.city" },

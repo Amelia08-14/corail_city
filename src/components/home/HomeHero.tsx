@@ -10,9 +10,9 @@ export function HomeHero() {
   return (
     <ImmersiveHero
       eyebrow={`RÉSIDENCE ${residence.shortName.toUpperCase()} · ${residence.city.toUpperCase()}`}
-      title={["Construire", "l'Algérie"]}
-      emphasis="de demain."
-      description="Corail City conçoit des résidences contemporaines où l'architecture, la lumière et le confort intelligent redéfinissent le quotidien."
+      title={["El Bahdja,", "notre première"]}
+      emphasis="résidence à Alger."
+      description="Promoteur immobilier installé à Tébessa, Corail City construit à Saïd Hamdine une résidence de quatorze plans d'appartements, du F3 au duplex avec piscine."
       primary={{ href: `/residences/${residence.slug}`, label: `Découvrir ${residence.shortName}` }}
       secondary={{ href: `/residences/${residence.slug}/catalogue`, label: "Feuilleter le catalogue" }}
       stats={[
@@ -23,10 +23,10 @@ export function HomeHero() {
       scenes={[
         {
           key: "facade",
-          src: "/images/brand/hero-el-bahdja.jpg",
-          alt: "Résidence El Bahdja au coucher du soleil : tour en pierre claire et bois dans un cadre arboré, à Saïd Hamdine, Alger",
-          note: "Perspective d'ambiance · non contractuelle",
-          focus: "50% 38%",
+          src: "/images/el-bahdja/render-materiaux.png",
+          alt: "Résidence El Bahdja, vue d'angle : façade en pierre claire, bois et bronze, balcons filants et toit-terrasse",
+          note: "Perspective architecturale · non contractuelle",
+          focus: "50% 8%",
         },
       ]}
       card={{
@@ -34,7 +34,7 @@ export function HomeHero() {
         title: residence.name,
         subtitle: "Plans, 3D et surfaces",
         href: `/residences/${residence.slug}#etages`,
-        thumb: { src: "/images/el-bahdja/entrance-signage.jpg", alt: "Entrée de la Résidence El Bahdja, enseigne illuminée" },
+        thumb: { src: "/images/el-bahdja/interieur-cuisine-repas.jpg", alt: "Cuisine équipée d'un appartement El Bahdja" },
       }}
     />
   );

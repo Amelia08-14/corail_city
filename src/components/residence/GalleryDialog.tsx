@@ -49,7 +49,7 @@ export function GalleryDialog({
       {item ? (
         <>
           <div
-            className="relative h-[55dvh] max-h-[740px] w-full bg-[#06192b] md:h-[min(67dvh,740px)]"
+            className="relative h-[55dvh] max-h-[740px] w-full bg-[#13181e] md:h-[min(67dvh,740px)]"
             onTouchStart={(event) => {
               touchStart.current = event.changedTouches[0].clientX;
             }}

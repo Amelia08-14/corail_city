@@ -47,7 +47,7 @@ export function InteriorGalleryGrid({
               sizes="(min-width: 768px) 25vw, 50vw"
               className="object-cover transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#02172acc] via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#11161bcc] via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
             <span className="absolute inset-x-3 bottom-3 translate-y-2 text-xs text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
               {image.title}
             </span>

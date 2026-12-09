@@ -49,7 +49,7 @@ export default async function CataloguePage({ params }: { params: Promise<{ slug
             download
             className="inline-flex min-h-[52px] items-center gap-6 rounded-lg bg-white px-6 py-4 text-sm text-navy transition hover:bg-ice"
           >
-            Télécharger le PDF <span aria-hidden>↙</span>
+            Télécharger le PDF
           </a>
         </div>
 

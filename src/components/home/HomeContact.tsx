@@ -9,18 +9,18 @@ export function HomeContact() {
   return (
     <section className="wrap section grid gap-14 md:grid-cols-2" id="contact">
       <Reveal>
-        <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">02 / RENCONTRONS-NOUS</p>
+        <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">NOUS CONTACTER</p>
         <h2 className="mb-7 text-[clamp(2.5rem,4.5vw,3.8rem)] leading-[1.1] tracking-tighter">
-          Et si tout
+          Venez voir les plans
           <br />
-          <em className="font-display">commençait ici ?</em>
+          <em className="font-display">avec nous.</em>
         </h2>
         <p className="max-w-md text-sm leading-relaxed text-muted">
-          Un projet Corail City vous intéresse ? Notre équipe vous accompagne et vous renseigne sur {residence.shortName},
-          notre première résidence.
+          Appelez-nous ou écrivez-nous : nous vous montrons les plans de {residence.shortName}, nous vous donnons
+          les prix et les disponibilités, et nous organisons la visite.
         </p>
         <a href={company.phoneHref} className="mt-8 flex items-center gap-6 text-2xl tracking-tight">
-          {company.phone} <span className="text-xl">↗</span>
+          {company.phone}
         </a>
         <a href={`mailto:${company.email}`} className="mt-2 block text-sm">
           {company.email}
@@ -30,13 +30,13 @@ export function HomeContact() {
 
       <Reveal className="flex flex-col justify-center gap-4 rounded-2xl bg-mist p-8">
         <p className="text-sm text-muted">
-          Renseignez-vous dès maintenant sur les typologies, surfaces et disponibilités de la Résidence {residence.shortName}.
+          Plans, surfaces pièce par pièce et prestations : tout est dans le catalogue de {residence.shortName}.
         </p>
         <LinkButton href={`/residences/${residence.slug}#contact`} className="w-full">
-          Découvrir {residence.shortName} <span aria-hidden>↗</span>
+          Découvrir {residence.shortName}
         </LinkButton>
         <LinkButton href={residence.catalogPdf} download variant="light" className="w-full">
-          Télécharger le catalogue <span aria-hidden>↙</span>
+          Télécharger le catalogue
         </LinkButton>
       </Reveal>
     </section>

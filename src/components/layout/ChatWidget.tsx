@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { residences } from "@/lib/residences";
 
 const questions = [
-  { key: "surfaces", label: "Les appartements et surfaces ↗" },
-  { key: "prestations", label: "Les prestations ↗" },
-  { key: "tarifs", label: "Les prix et disponibilités ↗" },
-  { key: "visite", label: "Organiser une visite ↗" },
+  { key: "surfaces", label: "Les appartements et surfaces" },
+  { key: "prestations", label: "Les prestations" },
+  { key: "tarifs", label: "Les prix et disponibilités" },
+  { key: "visite", label: "Organiser une visite" },
 ] as const;
 
 export function ChatWidget() {
@@ -75,7 +75,7 @@ export function ChatWidget() {
               </p>
             ) : null}
             <a href="#contact" onClick={() => setOpen(false)} className="mt-4 inline-flex text-sm underline underline-offset-4">
-              Échanger avec notre équipe ↗
+              Échanger avec notre équipe
             </a>
           </div>
         </aside>

@@ -41,9 +41,6 @@ export function Manifesto({ residence }: { residence: Residence }) {
         <p className="max-w-[160px] text-xs font-semibold leading-loose tracking-[0.2em] text-muted">
           {residence.manifesto.eyebrow}
         </p>
-        <span className="mt-6 grid h-16 w-16 place-items-center rounded-full border border-line font-display text-3xl text-[#8ea2b2] lg:mt-0">
-          ↗
-        </span>
       </Reveal>
 
       <div>
@@ -64,7 +61,7 @@ export function Manifesto({ residence }: { residence: Residence }) {
         <div className="mt-9 grid grid-cols-1 items-end gap-8 md:grid-cols-[1fr_auto]">
           <p className="max-w-xl text-sm leading-loose text-muted">{residence.manifesto.paragraph}</p>
           <TextLink href={residence.catalogPdf} download className="whitespace-nowrap text-xs">
-            Découvrir le catalogue <span aria-hidden>↗</span>
+            Découvrir le catalogue
           </TextLink>
         </div>
       </div>

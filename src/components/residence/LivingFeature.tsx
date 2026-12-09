@@ -57,7 +57,6 @@ export function LivingFeature({
           aria-label="Ouvrir la galerie des intérieurs"
         >
           <span className="text-[0.5rem] tracking-[0.18em]">EXPLORER</span>
-          <span aria-hidden>↗</span>
         </button>
       </div>
       <span className="absolute bottom-5 right-8 z-[2] text-[0.5rem] text-white">

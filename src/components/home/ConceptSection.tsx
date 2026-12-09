@@ -9,16 +9,16 @@ export function ConceptSection() {
     <section className="wrap section">
       <Reveal className="mb-14 max-w-2xl">
         <p className="mb-6 flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-muted">
-          <span className="gold-rule" /> DE L&apos;ESQUISSE À LA RÉALITÉ
+          <span className="gold-rule" /> DU CROQUIS AU PROJET
         </p>
         <h2 className="text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[1.1] tracking-tighter">
-          Chaque projet Corail City
+          Avant les plans,
           <br />
-          <em className="font-display">naît d&apos;un dessin.</em>
+          <em className="font-display">il y a eu ce croquis.</em>
         </h2>
         <p className="mt-6 max-w-lg text-sm leading-loose text-muted">
-          Avant les fondations, il y a le trait : une silhouette, des proportions, une façade pensée dans le détail.
-          {" "}{residence.shortName} est la première à prendre vie.
+          À gauche, le premier dessin de {residence.shortName}. À droite, le projet tel qu&apos;il sera construit.
+          Entre les deux, le travail des architectes et des bureaux d&apos;études.
         </p>
       </Reveal>
 
@@ -44,9 +44,9 @@ export function ConceptSection() {
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#02172ab0] via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#11161bb0] via-transparent to-transparent" />
           </div>
-          <span className="absolute left-5 top-5 text-xs tracking-[0.15em] text-white">02 · LA RÉALITÉ</span>
+          <span className="absolute left-5 top-5 text-xs tracking-[0.15em] text-white">02 · LE PROJET</span>
         </Reveal>
       </div>
     </section>

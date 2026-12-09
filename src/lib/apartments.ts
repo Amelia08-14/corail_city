@@ -3,9 +3,9 @@ import type { Apartment, RoomArea } from "@/lib/residences";
 export type RoomGroupKey = "vie" | "nuit" | "eau" | "circulation" | "exterieur";
 
 export const roomGroups: { key: RoomGroupKey; label: string; color: string }[] = [
-  { key: "vie", label: "Pièces de vie", color: "#09386e" },
-  { key: "nuit", label: "Espace nuit", color: "#33cbff" },
-  { key: "eau", label: "Eau & services", color: "#7f9fc2" },
+  { key: "vie", label: "Pièces de vie", color: "#2e3b49" },
+  { key: "nuit", label: "Espace nuit", color: "#c3a46b" },
+  { key: "eau", label: "Eau & services", color: "#aaa097" },
   { key: "circulation", label: "Circulations", color: "#cbb27a" },
   { key: "exterieur", label: "Extérieurs", color: "#6fbf8b" },
 ];

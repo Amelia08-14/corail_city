@@ -9,9 +9,9 @@ export function PresidentMessage() {
           <span className="gold-rule" /> LE MOT DU PRÉSIDENT
         </p>
         <h2 className="text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[1.1] tracking-tighter">
-          Bien plus
+          Pourquoi nous avons
           <br />
-          <em className="font-display">qu&apos;une résidence.</em>
+          <em className="font-display">lancé El Bahdja.</em>
         </h2>
       </Reveal>
       <Reveal className="border-t border-line pt-8 lg:border-t-0 lg:border-l lg:pl-14 lg:pt-0">

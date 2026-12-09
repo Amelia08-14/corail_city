@@ -41,7 +41,7 @@ export function DetailsSection({
           />
           <span className="absolute inset-x-7 bottom-7 z-[2] flex items-end justify-between gap-4 text-white">
             <span>
-              <small className="mb-2 block text-[0.5rem] tracking-[0.14em] text-[#e1e9ef]">{details.mainPhoto.label}</small>
+              <small className="mb-2 block text-[0.5rem] tracking-[0.14em] text-[#efe9e1]">{details.mainPhoto.label}</small>
               {details.mainPhoto.caption}
             </span>
             <i className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full border border-white/70 not-italic">↗</i>
@@ -63,16 +63,16 @@ export function DetailsSection({
             />
             <span className="absolute inset-x-7 bottom-7 z-[2] flex items-end justify-between gap-4 text-white">
               <span>
-                <small className="mb-2 block text-[0.5rem] tracking-[0.14em] text-[#e1e9ef]">{details.sidePhoto.label}</small>
+                <small className="mb-2 block text-[0.5rem] tracking-[0.14em] text-[#efe9e1]">{details.sidePhoto.label}</small>
                 {details.sidePhoto.caption}
               </span>
               <i className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full border border-white/70 not-italic">↗</i>
             </span>
           </button>
 
-          <div className="mt-6 border-t border-[#d2dce3]">
+          <div className="mt-6 border-t border-[#e3dcd2]">
             {details.accordion.map((item, index) => (
-              <details key={item.title} className="border-b border-[#d2dce3]">
+              <details key={item.title} className="border-b border-[#e3dcd2]">
                 <summary className="flex list-none items-center gap-4 py-5 text-sm">
                   <span className="text-[0.6875rem] text-muted">{String(index + 1).padStart(2, "0")}</span>
                   {item.title}
@@ -88,7 +88,7 @@ export function DetailsSection({
       <div className="mt-8 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <p className="max-w-2xl text-xs text-muted">{details.footnote}</p>
         <TextLink href={residence.catalogPdf} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-sm">
-          Toutes les prestations <span aria-hidden>↗</span>
+          Toutes les prestations
         </TextLink>
       </div>
     </section>

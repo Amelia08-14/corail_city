@@ -80,24 +80,24 @@ export function ContactSection({
   return (
     <section className="wrap section grid grid-cols-1 gap-16 lg:grid-cols-2" id="contact">
       <div>
-        <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">05 / RENCONTRONS-NOUS</p>
+        <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">NOUS CONTACTER</p>
         <h2 className="mb-7 text-[clamp(2.5rem,4.5vw,3.8rem)] leading-[1.1] tracking-tighter">
-          Et si tout
+          Un appartement
           <br />
-          <em className="font-display">commençait ici ?</em>
+          <em className="font-display">vous intéresse ?</em>
         </h2>
         <p className="max-w-md text-sm leading-relaxed text-muted">
-          Un appartement vous intéresse ? Notre équipe vous accompagne dans votre projet et vous renseigne sur les
-          disponibilités.
+          Donnez-nous la typologie qui vous intéresse : nous vous rappelons avec les prix, les disponibilités
+          et un créneau de visite.
         </p>
         <a href={company.phoneHref} className="mt-8 flex items-center gap-6 text-2xl tracking-tight">
-          {company.phone} <span className="text-xl">↗</span>
+          {company.phone}
         </a>
         <a href={`mailto:${company.email}`} className="mt-2 block text-sm">
           {company.email}
         </a>
         <div className="mt-10 flex items-center gap-5 border-t border-line pt-7">
-          <span className="grid h-[52px] w-[44px] flex-shrink-0 place-items-center rounded-md border border-[#c5d3df] text-2xl">
+          <span className="grid h-[52px] w-[44px] flex-shrink-0 place-items-center rounded-md border border-[#dfd5c5] text-2xl">
             ↙
           </span>
           <div>
@@ -120,7 +120,7 @@ export function ContactSection({
               placeholder="Votre nom complet"
               required
               maxLength={100}
-              className="mt-3 block w-full border-0 border-b border-[#cdd7df] bg-transparent py-3 text-base outline-none"
+              className="mt-3 block w-full border-0 border-b border-[#dfd8cd] bg-transparent py-3 text-base outline-none"
             />
           </label>
           <label className="block text-sm">
@@ -134,7 +134,7 @@ export function ContactSection({
               minLength={8}
               maxLength={30}
               onChange={(event) => event.currentTarget.setCustomValidity("")}
-              className="mt-3 block w-full border-0 border-b border-[#cdd7df] bg-transparent py-3 text-base outline-none"
+              className="mt-3 block w-full border-0 border-b border-[#dfd8cd] bg-transparent py-3 text-base outline-none"
             />
           </label>
         </div>
@@ -147,14 +147,14 @@ export function ContactSection({
             autoComplete="email"
             placeholder="Votre adresse e-mail"
             maxLength={150}
-            className="mt-3 block w-full border-0 border-b border-[#cdd7df] bg-transparent py-3 text-base outline-none"
+            className="mt-3 block w-full border-0 border-b border-[#dfd8cd] bg-transparent py-3 text-base outline-none"
           />
         </label>
 
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           <label className="block text-sm">
             Votre projet
-            <select name="type" defaultValue="À définir" className="mt-3 block w-full border-0 border-b border-[#cdd7df] bg-transparent py-3 text-base">
+            <select name="type" defaultValue="À définir" className="mt-3 block w-full border-0 border-b border-[#dfd8cd] bg-transparent py-3 text-base">
               <option value="À définir">Choisir une typologie</option>
               <option>F3</option>
               <option>F4</option>
@@ -167,7 +167,7 @@ export function ContactSection({
             <select
               name="reference"
               defaultValue="Non précisé"
-              className="mt-3 block w-full border-0 border-b border-[#cdd7df] bg-transparent py-3 text-base"
+              className="mt-3 block w-full border-0 border-b border-[#dfd8cd] bg-transparent py-3 text-base"
             >
               <option value="Non précisé">Sans préférence</option>
               {residence.apartments.map((apartment) => (
@@ -186,7 +186,7 @@ export function ContactSection({
             rows={3}
             placeholder="Une question, une demande de visite…"
             maxLength={2500}
-            className="mt-3 block w-full resize-y border-0 border-b border-[#cdd7df] bg-transparent py-3 text-base outline-none"
+            className="mt-3 block w-full resize-y border-0 border-b border-[#dfd8cd] bg-transparent py-3 text-base outline-none"
           />
         </label>
 
@@ -196,7 +196,7 @@ export function ContactSection({
         </label>
 
         <button type="submit" className="mt-6 w-full rounded-lg bg-navy px-6 py-4 text-sm text-white transition hover:bg-navy-light">
-          Préparer ma demande <span aria-hidden>↗</span>
+          Préparer ma demande
         </button>
         <p className="mt-3 text-xs text-muted">Votre demande sera préparée dans votre messagerie pour être envoyée à notre équipe.</p>
 
@@ -210,7 +210,7 @@ export function ContactSection({
               {copyLabel}
             </button>
             <a href={mailHref} className="border-b border-current text-sm">
-              Ouvrir ma messagerie ↗
+              Ouvrir ma messagerie
             </a>
           </div>
         ) : null}
