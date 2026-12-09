@@ -41,9 +41,6 @@ export function Manifesto({ residence }: { residence: Residence }) {
         <p className="max-w-[160px] text-xs font-semibold leading-loose tracking-[0.2em] text-muted">
           {residence.manifesto.eyebrow}
         </p>
-        <span className="mt-6 grid h-16 w-16 place-items-center rounded-full border border-line font-display text-3xl text-[#8ea2b2] lg:mt-0">
-          ↗
-        </span>
       </Reveal>
 
       <div>

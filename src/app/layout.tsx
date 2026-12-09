@@ -4,11 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Corail City — Une nouvelle façon d'habiter Alger",
+    default: "Corail City, promoteur immobilier · Résidence El Bahdja, Alger",
     template: "%s — Corail City",
   },
   description:
-    "Corail City, promoteur immobilier. Découvrez nos résidences à Alger, pensées pour le confort, l'élégance et la sérénité.",
+    "Corail City, promoteur immobilier basé à Tébessa. Notre première résidence, El Bahdja, se construit à Saïd Hamdine (Alger) : du F3 au duplex avec piscine privée.",
   icons: {
     icon: "/brand/mark.svg",
   },

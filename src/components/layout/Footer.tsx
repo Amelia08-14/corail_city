@@ -11,7 +11,7 @@ export function Footer({ onOpenLegal }: { onOpenLegal: () => void }) {
     <footer className="mx-[14px] mb-[14px] overflow-hidden rounded-[20px] bg-midnight pt-10 text-white">
       <div className="mx-auto max-w-[1500px] px-8">
         <div className="border-b border-white/20 pb-10 font-sans text-[clamp(3rem,10vw,9rem)] leading-[1.05] tracking-tighter text-[#f1f5f7]">
-          CORAIL CITY<span className="align-top text-base font-normal">®</span>
+          CORAIL CITY
         </div>
 
         <div className="flex flex-wrap items-center gap-10 border-b border-white/20 py-9">
@@ -19,9 +19,9 @@ export function Footer({ onOpenLegal }: { onOpenLegal: () => void }) {
             <Image src="/brand/logo.svg" alt="Corail City Immobilier" width={90} height={68} className="brightness-0 invert" />
           </Link>
           <p className="font-display text-3xl leading-tight text-[#edf1f5]">
-            Des lieux de vie.
+            Promoteur immobilier
             <br />
-            <em>Une exigence commune.</em>
+            <em>Tébessa · Alger</em>
           </p>
           <a
             href="#accueil"
@@ -75,7 +75,7 @@ export function Footer({ onOpenLegal }: { onOpenLegal: () => void }) {
           <button type="button" onClick={onOpenLegal} className="text-xs text-[#b7c5d1] underline-offset-4 hover:underline">
             Informations &amp; confidentialité
           </button>
-          <span className="hidden text-[0.625rem] tracking-[0.13em] md:inline">UNE NOUVELLE FAÇON D&apos;HABITER.</span>
+          <span className="hidden text-[0.625rem] tracking-[0.13em] md:inline">SARL CORAIL CITY · PROMOTION IMMOBILIÈRE</span>
         </div>
         <p className="max-w-3xl pb-8 text-[0.6875rem] leading-relaxed text-[#94a7b8]">
           Visuels d&apos;illustration non contractuels. Surfaces, matériaux et équipements sous réserve des études d&apos;exécution,

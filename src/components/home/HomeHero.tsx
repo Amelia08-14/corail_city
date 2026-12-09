@@ -10,9 +10,9 @@ export function HomeHero() {
   return (
     <ImmersiveHero
       eyebrow={`RÉSIDENCE ${residence.shortName.toUpperCase()} · ${residence.city.toUpperCase()}`}
-      title={["Construire", "l'Algérie"]}
-      emphasis="de demain."
-      description="Corail City conçoit des résidences contemporaines où l'architecture, la lumière et le confort intelligent redéfinissent le quotidien."
+      title={["El Bahdja,", "notre première"]}
+      emphasis="résidence à Alger."
+      description="Promoteur immobilier installé à Tébessa, Corail City construit à Saïd Hamdine une résidence de quatorze plans d'appartements, du F3 au duplex avec piscine."
       primary={{ href: `/residences/${residence.slug}`, label: `Découvrir ${residence.shortName}` }}
       secondary={{ href: `/residences/${residence.slug}/catalogue`, label: "Feuilleter le catalogue" }}
       stats={[

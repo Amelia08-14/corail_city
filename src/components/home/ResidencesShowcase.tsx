@@ -8,11 +8,11 @@ export function ResidencesShowcase() {
   return (
     <section className="wrap section" id="residences">
       <Reveal className="mb-14">
-        <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">01 / NOS RÉSIDENCES</p>
+        <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">NOS RÉSIDENCES</p>
         <h2 className="text-[clamp(2.5rem,4.5vw,4rem)] leading-[1.1] tracking-tighter">
-          Chaque résidence,
+          Une première résidence,
           <br />
-          <em className="font-display">une signature Corail City.</em>
+          <em className="font-display">d&apos;autres en préparation.</em>
         </h2>
       </Reveal>
 
@@ -73,7 +73,7 @@ export function ResidencesShowcase() {
               </div>
             </div>
             <div className="flex items-center justify-between gap-4 p-6">
-              <p className="text-sm text-muted">De nouvelles résidences Corail City rejoindront bientôt le catalogue.</p>
+              <p className="text-sm text-muted">Nos prochains projets seront annoncés ici et sur Instagram.</p>
               <span className="flex-shrink-0 text-[0.65rem] uppercase tracking-[0.1em] text-muted/70">Esquisse conceptuelle</span>
             </div>
           </div>

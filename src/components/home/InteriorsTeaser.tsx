@@ -12,9 +12,9 @@ export function InteriorsTeaser() {
         <div>
           <p className="mb-6 text-xs font-semibold tracking-[0.2em] text-muted">NOS INTÉRIEURS</p>
           <h2 className="text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[1.1] tracking-tighter">
-            Des matières choisies,
+            Cuisine, chambres, salles d&apos;eau :
             <br />
-            <em className="font-display">pièce par pièce.</em>
+            <em className="font-display">les intérieurs prévus.</em>
           </h2>
         </div>
         <TextLink href={`/residences/${residence.slug}#galerie`} className="text-sm">

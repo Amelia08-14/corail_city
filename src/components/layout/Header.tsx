@@ -9,7 +9,7 @@ import { company } from "@/lib/residences";
 const residenceNav = [
   { href: "#residence", label: "La résidence" },
   { href: "#appartements", label: "Les appartements" },
-  { href: "#art-de-vivre", label: "L'art de vivre" },
+  { href: "#art-de-vivre", label: "Équipements" },
   { href: "#adresse", label: "L'adresse" },
 ];
 
